@@ -110,7 +110,7 @@ export default function WestMichigan() {
         <div style={{maxWidth:1160,margin:"0 auto",padding:"14px 40px",display:"flex",justifyContent:"space-between",alignItems:"center"}}>
           <div style={{fontFamily:"serif",fontSize:18,color:navy,fontWeight:700}}>Cody Starostka <span style={{color:muted,fontSize:13,fontWeight:400}}>· eXp Realty · #6501470306</span></div>
           <div style={{display:"flex",gap:16,alignItems:"center"}}>
-            <a href="tel:+17083109619" style={{fontSize:13,fontWeight:700,color:navy,textDecoration:"none"}}>(708) 310-9619</a>
+            <a href="tel:+16162519092" style={{fontSize:13,fontWeight:700,color:navy,textDecoration:"none"}}>(616) 251-9092</a>
             <button className="gbtn-mi" style={{padding:"9px 18px",fontSize:12}} onClick={function(){scrollTo("contact");}}>Get Started</button>
           </div>
         </div>
@@ -241,7 +241,7 @@ export default function WestMichigan() {
             <div style={{textAlign:"center"}}>
               <p style={{fontWeight:300,color:"rgba(255,255,255,0.65)",fontSize:14,lineHeight:1.8,maxWidth:500,margin:"0 auto 20px"}}>Everything you would expect from a premium agent. Just a smarter fee structure.</p>
               <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
-                <a href="tel:+17083109619" style={{textDecoration:"none"}}><button className="gbtn-mi">Call (708) 310-9619</button></a>
+                <a href="tel:+16162519092" style={{textDecoration:"none"}}><button className="gbtn-mi">Call (616) 251-9092</button></a>
                 <button onClick={function(){scrollTo("valuation");}} style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"13px 22px",fontSize:13,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Get a Free Home Valuation</button>
               </div>
               <p style={{fontSize:11,color:"rgba(255,255,255,0.35)",marginTop:14}}>Subject to brokerage approval</p>
@@ -306,7 +306,7 @@ export default function WestMichigan() {
             })}
           </div>
           <div style={{textAlign:"center",marginTop:32}}>
-            <a href="tel:+17083109619" style={{textDecoration:"none"}}><button className="gbtn-mi" style={{fontSize:14}}>Call Cody Now — (708) 310-9619</button></a>
+            <a href="tel:+16162519092" style={{textDecoration:"none"}}><button className="gbtn-mi" style={{fontSize:14}}>Call Cody Now — (616) 251-9092</button></a>
           </div>
         </div>
       </section>
@@ -320,7 +320,7 @@ export default function WestMichigan() {
               <p style={{marginBottom:16}}>I fell in love with the West Michigan lakeshore the first time I visited. The beaches, the small-town feel, the way people actually know their neighbors.</p>
               <p style={{marginBottom:16}}>I got licensed here and built a real estate practice in this market because I genuinely believe it is one of the best places to live in the Midwest. Holland, Grand Haven, Saugatuck, Douglas, Zeeland. Each town has its own character and I have spent real time getting to know every one of them.</p>
               <p style={{marginBottom:20}}>When I work with buyers and sellers here, it is personal. This is not just another market to me. It is a community I care about and a place I am proud to represent.</p>
-              <a href="tel:+17083109619" style={{textDecoration:"none",fontFamily:"serif",fontSize:18,color:green,fontWeight:700}}>(708) 310-9619 — Call or text anytime</a>
+              <a href="tel:+16162519092" style={{textDecoration:"none",fontFamily:"serif",fontSize:18,color:green,fontWeight:700}}>(616) 251-9092 — Call or text anytime</a>
             </div>
           </FadeIn>
         </div>
@@ -419,7 +419,7 @@ export default function WestMichigan() {
           <div style={{fontSize:11,letterSpacing:"0.18em",textTransform:"uppercase",color:green,marginBottom:8}}>Browse Homes</div>
           <h2 style={{fontFamily:"serif",fontSize:"clamp(24px,3.5vw,38px)",color:navy,marginBottom:14}}>Currently Active in West Michigan</h2>
           <p style={{fontWeight:300,color:muted,fontSize:14,lineHeight:1.8,marginBottom:28}}>Actively helping buyers find homes across the lakeshore corridor. Browse current listings or reach out for off-market opportunities.</p>
-          <p style={{fontWeight:300,color:muted,fontSize:13,marginBottom:20}}>Have questions about a listing? Call me directly at <a href="tel:+17083109619" style={{color:green,fontWeight:700,textDecoration:"none"}}>(708) 310-9619</a></p>
+          <p style={{fontWeight:300,color:muted,fontSize:13,marginBottom:20}}>Have questions about a listing? Call me directly at <a href="tel:+16162519092" style={{color:green,fontWeight:700,textDecoration:"none"}}>(616) 251-9092</a></p>
           <a href="https://www.zillow.com/holland-mi/" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}><button className="gbtn-mi" style={{fontSize:13}}>View Holland Area Listings on Zillow</button></a>
         </FadeIn>
       </section>
@@ -451,13 +451,13 @@ export default function WestMichigan() {
           <FadeIn delay={0.1}>
             <div style={{background:navy,borderRadius:12,padding:"48px 36px",textAlign:"center"}}>
               <div style={{fontFamily:"serif",fontSize:14,color:"#8fd4b0",marginBottom:8}}>Ready right now?</div>
-              <a href="tel:+17083109619" style={{textDecoration:"none"}}>
-                <div style={{fontFamily:"serif",fontSize:"clamp(28px,4vw,42px)",color:white,fontWeight:700,marginBottom:6,cursor:"pointer"}}>(708) 310-9619</div>
+              <a href="tel:+16162519092" style={{textDecoration:"none"}}>
+                <div style={{fontFamily:"serif",fontSize:"clamp(28px,4vw,42px)",color:white,fontWeight:700,marginBottom:6,cursor:"pointer"}}>(616) 251-9092</div>
               </a>
               <p style={{fontWeight:300,color:"rgba(255,255,255,0.6)",fontSize:14,marginBottom:24}}>Call or text me right now. I typically respond within minutes.</p>
               <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap",marginBottom:20}}>
-                <a href="tel:+17083109619" style={{textDecoration:"none"}}><button className="gbtn-mi" style={{fontSize:14,padding:"14px 32px"}}>Call Cody Now</button></a>
-                <a href="sms:+17083109619" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"14px 32px",fontSize:14,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Text Cody</button></a>
+                <a href="tel:+16162519092" style={{textDecoration:"none"}}><button className="gbtn-mi" style={{fontSize:14,padding:"14px 32px"}}>Call Cody Now</button></a>
+                <a href="sms:+16162519092" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"14px 32px",fontSize:14,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Text Cody</button></a>
                 <a href="mailto:codystarostka@gmail.com" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"14px 32px",fontSize:14,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Email</button></a>
               </div>
               <p style={{fontSize:12,color:"rgba(255,255,255,0.4)"}}>Or fill out any form on this page and I will reach out within a few hours.</p>
@@ -467,15 +467,15 @@ export default function WestMichigan() {
       </section>
 
       <div className="mi-sticky" style={{position:"fixed",bottom:0,left:0,right:0,zIndex:99,background:navy,padding:"10px 16px",display:"none",gap:10,boxShadow:"0 -4px 20px rgba(0,0,0,0.2)"}}>
-        <a href="tel:+17083109619" style={{flex:1,textDecoration:"none"}}><button style={{width:"100%",background:green,color:white,border:"none",padding:"13px 0",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Call Cody</button></a>
-        <a href="sms:+17083109619" style={{flex:1,textDecoration:"none"}}><button style={{width:"100%",background:"transparent",border:"2px solid rgba(255,255,255,0.5)",color:white,padding:"13px 0",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Text Cody</button></a>
+        <a href="tel:+16162519092" style={{flex:1,textDecoration:"none"}}><button style={{width:"100%",background:green,color:white,border:"none",padding:"13px 0",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Call Cody</button></a>
+        <a href="sms:+16162519092" style={{flex:1,textDecoration:"none"}}><button style={{width:"100%",background:"transparent",border:"2px solid rgba(255,255,255,0.5)",color:white,padding:"13px 0",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Text Cody</button></a>
       </div>
 
       <footer style={{background:navy,padding:"30px 40px",textAlign:"center"}}>
         <div style={{fontFamily:"serif",fontSize:17,color:white,marginBottom:5}}>Cody Starostka</div>
         <div style={{fontSize:12,color:"rgba(255,255,255,0.55)",marginBottom:6}}>eXp Realty · Licensed in Michigan</div>
         <div style={{fontSize:12,marginBottom:8}}>
-          <a href="tel:+17083109619" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(708) 310-9619</a>
+          <a href="tel:+16162519092" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(616) 251-9092</a>
           <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>.</span>
           <a href="mailto:codystarostka@gmail.com" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>codystarostka@gmail.com</a>
         </div>
