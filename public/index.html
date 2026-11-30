@@ -35,7 +35,8 @@
     "https://www.instagram.com/codystarhomes",
     "https://www.facebook.com/profile.php?id=61590030689247",
     "https://www.homes.com/real-estate-agents/cody-starostka/3d1h49e/",
-    "https://share.google/nNwyRksNX4hQyj49c"
+    "https://share.google/nNwyRksNX4hQyj49c",
+    "https://www.zillow.com/profile/Cody%20Starostka"
   ]
 }
 </script>
@@ -112,6 +113,8 @@ h2{font-size:clamp(30px,4vw,44px);color:var(--navy)}
 .rv-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
 .g-badge{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy)}
 .g-badge .big{font-family:"Playfair Display",serif;font-size:40px}
+.badges{display:flex;gap:28px;flex-wrap:wrap}
+@media(max-width:520px){.badges{gap:18px}.g-badge{gap:8px;font-size:14px}.g-badge .big{font-size:30px}}
 .rv-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 2px 18px;scrollbar-width:none}
 .rv-track::-webkit-scrollbar{display:none}
 .rv{flex:0 0 min(380px,86%);scroll-snap-align:start;background:var(--soft);border-radius:12px;padding:28px;display:flex;flex-direction:column}
@@ -312,7 +315,7 @@ footer p{margin:4px 0}
   <div class="wrap">
     <div class="rv-head reveal">
       <div><h2>What my clients say</h2><p class="lead">Real reviews from sellers and buyers I've worked with.</p></div>
-      <div class="g-badge"><span class="big">5.0</span><span><span class="stars">★★★★★</span><br>Google reviews</span></div>
+      <div class="badges"><div class="g-badge"><span class="big">5.0</span><span><span class="stars">★★★★★</span><br>Google reviews</span></div><div class="g-badge"><span class="big">5.0</span><span><span class="stars">★★★★★</span><br>Zillow rating</span></div></div>
     </div>
     <div class="rv-track" id="rvTrack"></div>
     <div class="rv-nav">
