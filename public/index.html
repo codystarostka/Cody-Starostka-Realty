@@ -114,6 +114,9 @@ h2{font-size:clamp(30px,4vw,44px);color:var(--navy)}
 .g-badge{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--navy)}
 .g-badge .big{font-family:"Playfair Display",serif;font-size:40px}
 .badges{display:flex;gap:28px;flex-wrap:wrap}
+a.g-badge{text-decoration:none}
+a.g-badge .lnk{text-decoration:underline;text-underline-offset:3px}
+a.g-badge:hover .lnk{opacity:.75}
 @media(max-width:520px){.badges{gap:18px}.g-badge{gap:8px;font-size:14px}.g-badge .big{font-size:30px}}
 .rv-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 2px 18px;scrollbar-width:none}
 .rv-track::-webkit-scrollbar{display:none}
@@ -315,7 +318,7 @@ footer p{margin:4px 0}
   <div class="wrap">
     <div class="rv-head reveal">
       <div><h2>What my clients say</h2><p class="lead">Real reviews from sellers and buyers I've worked with.</p></div>
-      <div class="badges"><div class="g-badge"><span class="big">5.0</span><span><span class="stars">★★★★★</span><br>Google reviews</span></div><div class="g-badge"><span class="big">5.0</span><span><span class="stars">★★★★★</span><br>Zillow rating</span></div></div>
+      <div class="badges"><div class="g-badge"><span class="big">5.0</span><span><span class="stars">★★★★★</span><br>Google reviews</span></div><a class="g-badge" href="https://www.zillow.com/profile/Cody%20Starostka" target="_blank" rel="noopener"><span class="big">5.0</span><span><span class="stars">★★★★★</span><br><span class="lnk">Zillow rating</span></span></a></div>
     </div>
     <div class="rv-track" id="rvTrack"></div>
     <div class="rv-nav">
@@ -491,7 +494,7 @@ footer p{margin:4px 0}
   <div class="wrap">
     <div><b>Cody Starostka</b><p>eXp Realty · The Axon Group</p><p>Equal Housing Opportunity.</p><p>© 2026 Cody Starostka, eXp Realty.</p></div>
     <div><b>Licenses</b><p>Michigan: 6501470306</p><p>Illinois: 475199260</p><p>Florida: SL3637841</p></div>
-    <div><b>Contact</b><p>West Michigan: (616) 251-9092</p><p>Chicagoland &amp; Florida: (708) 310-9619</p><p><a href="mailto:cody.starostka@exprealty.com">cody.starostka@exprealty.com</a></p><p><a href="https://share.google/nNwyRksNX4hQyj49c">Google reviews</a> · <a href="https://www.homes.com/real-estate-agents/cody-starostka/3d1h49e/">Homes.com</a> · <a href="/privacy.html">Privacy</a></p></div>
+    <div><b>Contact</b><p>West Michigan: (616) 251-9092</p><p>Chicagoland &amp; Florida: (708) 310-9619</p><p><a href="mailto:cody.starostka@exprealty.com">cody.starostka@exprealty.com</a></p><p><a href="https://share.google/nNwyRksNX4hQyj49c">Google reviews</a> · <a href="https://www.homes.com/real-estate-agents/cody-starostka/3d1h49e/">Homes.com</a> · <a href="https://www.zillow.com/profile/Cody%20Starostka">Zillow</a> ·<a href="/privacy.html">Privacy</a></p></div>
   </div>
 </footer>
 
