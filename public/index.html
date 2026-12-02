@@ -25,6 +25,10 @@
   "@type": "RealEstateAgent",
   "name": "Cody Starostka",
   "description": "Realtor with eXp Realty and The Axon Group serving home sellers and buyers in West Michigan and Chicagoland. 116 homes sold.",
+  "@id": "https://www.codystarostka.com/#agent",
+  "priceRange": "$$",
+  "address": {"@type": "PostalAddress", "addressLocality": "Holland", "addressRegion": "MI", "addressCountry": "US"},
+  "knowsAbout": ["Home selling", "Home buying", "Real estate investing", "New construction", "Relocation from Chicago to West Michigan"],
   "url": "https://www.codystarostka.com",
   "image": "https://www.codystarostka.com/images/cody-headshot.jpg",
   "telephone": ["+1-616-251-9092", "+1-708-310-9619"],
@@ -39,6 +43,94 @@
     "https://www.zillow.com/profile/CodyStarostka",
     "https://www.realtor.com/realestateagents/617b6192fe0601873ed19fae"
   ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How much does it cost to sell with you?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Commissions are negotiable. My pricing is built to save you money compared to a traditional percentage-based listing commission, without giving up any service. Call, text or use the form and I'll give you a quote for your home."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do I pay anything if my home doesn't sell?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. No sale, no fee. I don't get paid unless your home sells."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What areas do you serve in West Michigan and Chicagoland?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "In West Michigan I work in Holland, Zeeland, Saugatuck, Douglas, Grand Haven, Spring Lake, Hudsonville, Grand Rapids and nearby towns. In Chicagoland I work in Chicago and the south and southwest suburbs, including Tinley Park, Orland Park, Homer Glen, Lemont, Palos Heights and Matteson."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Who is a good realtor to sell my home in Holland, MI?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Look for a local agent with a proven track record, professional photography and drone marketing, fast communication and fair pricing. I live in Holland, I've sold 116 homes, I'm rated 5.0 on Google, and I reply to every message within 24 hours."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you work with first-time home buyers?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Absolutely, and it's one of my favorite parts of the job. I walk buyers through every step from pre-approval to closing, so nothing is a surprise and you feel confident at every stage."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can you help me relocate from Chicago to Michigan?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes, this is one of my most common situations. I help clients sell their Chicago-area home and buy in West Michigan at the same time, so the move goes smoothly."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Do you work with real estate investors?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. I work with buyers and sellers of investment properties, including single-family rentals, multi-units, fix-and-flips and Section 8 / HCV properties."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How fast do homes sell with you?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Every home and market is different, but the right price and strong marketing make the biggest difference. My recent Zeeland listing went under contract in 7 days at full asking price, right before the holidays."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is Holland, Michigan a good place to buy a vacation home?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Holland is one of the most popular vacation home markets in the Midwest, with Lake Michigan beaches, a charming downtown and a strong short-term rental market. Saugatuck and Grand Haven nearby are also excellent options."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How many homes have you sold?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "I've sold 116 homes totaling $22M+ in sales across West Michigan and Chicagoland, including homes, vacant lots, new construction, teardown properties and flips."
+   }
+  }
+ ]
 }
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -89,7 +181,7 @@ h2{font-size:clamp(30px,4vw,44px);color:var(--navy)}
 .who .brk{display:block;font-size:14px;font-weight:700;margin:1px 0 3px;text-shadow:0 1px 8px rgba(0,0,0,.5)}
 .stars{color:var(--gold-l);letter-spacing:2px}
 .who a{color:#fff;font-size:14px}
-.kick{display:inline-block;font-weight:900;font-size:13px;letter-spacing:.14em;color:#fff;background:rgba(15,31,51,.62);border:1px solid rgba(248,192,96,.7);padding:6px 12px;border-radius:999px;margin:0 0 14px;backdrop-filter:blur(4px)}
+.kick{display:table;font-family:Lato,system-ui,sans-serif;line-height:1.4;text-shadow:none;font-weight:900;font-size:13px;letter-spacing:.14em;color:#fff;background:rgba(15,31,51,.62);border:1px solid rgba(248,192,96,.7);padding:6px 12px;border-radius:999px;margin:0 0 14px;backdrop-filter:blur(4px)}
 .hero h1{font-size:clamp(38px,5.6vw,68px);line-height:1.04;text-shadow:0 2px 24px rgba(0,0,0,.35)}
 .hero p.sub{font-size:clamp(17px,1.6vw,20px);max-width:560px;margin:18px 0 26px;text-shadow:0 1px 10px rgba(0,0,0,.4)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
@@ -194,6 +286,8 @@ h2{font-size:clamp(30px,4vw,44px);color:var(--navy)}
 .btn-navy{background:var(--navy);color:#fff}.btn-out{border-color:var(--navy);color:var(--navy)}
 .fl{margin-top:16px;font-size:14px;color:var(--mute)}
 @media(max-width:760px){.mkts{grid-template-columns:minmax(0,1fr)}}
+.guides{margin-top:30px;border-top:1px solid var(--line);padding-top:22px}.guides b{color:var(--navy)}.guides ul{margin:8px 0 0;padding-left:20px;columns:2;column-gap:32px}.guides li{margin:4px 0}.guides a{color:var(--navy)}
+@media(max-width:700px){.guides ul{columns:1}}
 /* buy + about */
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:34px}
 .three div{background:var(--soft);border-radius:10px;padding:24px}
@@ -277,11 +371,10 @@ footer p{margin:4px 0}
   <div class="wrap">
     <div>
       <div class="who">
-        <div class="ph"><img src="/images/cody-headshot-face.jpg" alt="Cody Starostka" data-ph="Headshot"></div>
+        <div class="ph"><img src="/images/cody-headshot-face.jpg" alt="Cody Starostka, Holland MI realtor with eXp Realty" data-ph="Headshot"></div>
         <div><b>Cody Starostka</b><span class="brk">eXp Realty · The Axon Group</span><span class="stars" aria-label="5 out of 5 stars">★★★★★</span> <a href="https://share.google/nNwyRksNX4hQyj49c">5.0 on Google</a></div>
       </div>
-      <p class="kick">WEST MICHIGAN · CHICAGOLAND</p>
-      <h1>Get premium service without paying the premium price.</h1>
+      <h1><span class="kick">WEST MICHIGAN &amp; CHICAGOLAND REALTOR</span>Get premium service without paying the premium price.</h1>
       <p class="sub">I handle everything from professional photography to closing day, and I only get paid when your home sells.</p>
       <div class="ctas">
         <a class="btn btn-gold" href="#value">Get my home value</a>
@@ -305,8 +398,8 @@ footer p{margin:4px 0}
 
 <section class="results" aria-label="Results">
   <div class="wrap">
-    <div class="stat"><b data-count="sales">0</b><span>Homes sold</span></div>
-    <div class="stat"><b data-count="volume">$0M+</b><span>In sales volume</span></div>
+    <div class="stat"><b data-count="sales">116</b><span>Homes sold</span></div>
+    <div class="stat"><b data-count="volume">$22M+</b><span>In sales volume</span></div>
     <div class="stat"><b>5.0★</b><span>Google rating</span></div>
     <div class="stat"><b>24 hr</b><span>Reply to every inquiry</span></div>
   </div>
@@ -318,7 +411,18 @@ footer p{margin:4px 0}
       <div><h2>What my clients say</h2><p class="lead">Real reviews from sellers and buyers I've worked with.</p></div>
       <div class="badges"><div class="g-badge"><span class="big">5.0</span><span><span class="stars">★★★★★</span><br>Google reviews</span></div><div class="g-badge"><span class="big">5.0</span><span><span class="stars">★★★★★</span><br>Zillow rating</span></div></div>
     </div>
-    <div class="rv-track" id="rvTrack"></div>
+    <div class="rv-track" id="rvTrack">
+      <article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Honestly, where do I even begin? Cody made the entire process incredibly easy for us from start to finish. We were able to be very hands-off because he took care of everything. Selling a home can be stressful, but Cody made it feel effortless. This was, without a doubt, the easiest home-selling experience I&#x27;ve ever had.</q><div><div class="rv-name">Zack F.</div><div class="rv-src">Google review</div></div></article>
+      <article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>If you&#x27;re looking for a real estate agent who genuinely cares about his clients and isn&#x27;t just focused on making a commission, this is your guy! His communication was outstanding. He would proactively text me daily with updates on showings and tours so I always knew what was happening.</q><div><div class="rv-name">Jacklyn K.</div><div class="rv-src">Google review</div></div></article>
+      <article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Cody helped us sell our home and he was fantastic to work with! He was very helpful and always responded very fast. He made the process very easy and kept me in the loop every step of the way.</q><div><div class="rv-name">Cashmere H.</div><div class="rv-src">Google review</div></div></article>
+      <article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>As an out-of-state buyer, he helped me coordinate estimates from contractors and review a very comprehensive inspection report. When you put yourself in Cody&#x27;s hands, you will definitely get an agent that works for you.</q><div><div class="rv-name">Ava</div><div class="rv-src">Google review</div></div></article>
+      <article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Cody was genuinely knowledgeable &amp; made the whole process feel effortless. He answered every question I had with confidence and clarity, and his friendly demeanor put me completely at ease. I&#x27;d recommend him without hesitation.</q><div><div class="rv-name">John D.</div><div class="rv-src">Google review</div></div></article>
+      <article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Really exceptional agent and all around person! Cody helped my family find a Southwest Michigan home in no time. Would recommend for sure and already have to a few of our friends.</q><div><div class="rv-name">Blaine W.</div><div class="rv-src">Google review</div></div></article>
+      <article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Cody has made the process very simple and I would recommend him to anyone.</q><div><div class="rv-name">Matthew A.</div><div class="rv-src">Google review</div></div></article>
+      <article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>I was trying to sell my house independently. He fulfilled his promises, and the process unfolded seamlessly. He communicated effectively and served as an excellent sounding board. If you need someone trustworthy, timely, and knowledgeable, Cody is the person you want in your corner.</q><div><div class="rv-name">Angelica V.</div><div class="rv-src">Google review</div></div></article>
+      <article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Cody was a great help and always available when we needed him most. Great to work with.</q><div><div class="rv-name">Shaun V.</div><div class="rv-src">Google review</div></div></article>
+      <article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>Great realtor — call Cody!</q><div><div class="rv-name">Brian R.</div><div class="rv-src">Google review</div></div></article>
+    </div>
     <div class="rv-nav">
       <button type="button" id="rvPrev" aria-label="Previous review">‹</button>
       <button type="button" id="rvNext" aria-label="Next review">›</button>
@@ -329,7 +433,7 @@ footer p{margin:4px 0}
 
 <section class="band" id="about" style="padding-top:0">
   <div class="wrap about">
-    <div class="pic reveal"><img src="/images/cody-headshot.jpg" alt="Cody Starostka, realtor" data-ph="Your headshot (already on your site)"></div>
+    <div class="pic reveal"><img src="/images/cody-headshot.jpg" alt="Cody Starostka, West Michigan and Chicagoland realtor" data-ph="Your headshot (already on your site)"></div>
     <div class="reveal">
       <h2>Meet Cody</h2>
       <p class="lead" style="max-width:none">I grew up around real estate, with family in the business, but some of my most important lessons came from somewhere else. Every summer I did concrete work with my father's construction company. Long days of hard, physical work taught me how much effort goes into every dollar, and that's exactly why I don't believe sellers should hand over a big chunk of their equity just to sell their home.</p>
@@ -343,7 +447,14 @@ footer p{margin:4px 0}
 <section class="band" id="listings" style="padding-top:0">
   <div class="wrap">
     <div class="reveal"><h2>Recent listings</h2><p class="lead">A few of the homes I've recently listed and sold across West Michigan and Chicagoland.</p></div>
-    <div class="lst" id="listingGrid"></div>
+    <div class="lst" id="listingGrid">
+      <article class="ls"><div class="im"><span class="badge ">ACTIVE</span><img loading="lazy" src="/images/listing-grand-haven.jpg" alt="Home in Grand Haven, MI listed by Cody Starostka"></div><div class="tx"><span class="pr">$694,900</span><span class="tw">Grand Haven, MI</span></div></article>
+      <article class="ls"><div class="im"><span class="badge ">ACTIVE</span><img loading="lazy" src="/images/listing-spring-lake.jpg" alt="Home in Spring Lake, MI listed by Cody Starostka"></div><div class="tx"><span class="pr">$449,900</span><span class="tw">Spring Lake, MI</span></div></article>
+      <article class="ls"><div class="im"><span class="badge ">ACTIVE</span><img loading="lazy" src="/images/listing-zeeland-2.jpg" alt="Home in Zeeland, MI listed by Cody Starostka"></div><div class="tx"><span class="pr">$379,000</span><span class="tw">Zeeland, MI</span></div></article>
+      <article class="ls"><div class="im"><span class="badge sold">SOLD</span><img loading="lazy" src="/images/listing-zeeland.jpg" alt="Home in Zeeland, MI sold by Cody Starostka"></div><div class="tx"><span class="pr">$450,000</span><span class="tw">Zeeland, MI</span></div></article>
+      <article class="ls"><div class="im"><span class="badge sold">SOLD</span><img loading="lazy" src="/images/listing-matteson.jpg" alt="Home in Matteson, IL sold by Cody Starostka"></div><div class="tx"><span class="pr">$387,500</span><span class="tw">Matteson, IL</span></div></article>
+      <article class="ls"><div class="im"><span class="badge sold">SOLD</span><img loading="lazy" src="/images/orland-exterior.jpg" alt="Home in Orland Park, IL sold by Cody Starostka"></div><div class="tx"><span class="pr">$750,000</span><span class="tw">Orland Park, IL</span></div></article>
+    </div>
   </div>
 </section>
 
@@ -353,9 +464,32 @@ footer p{margin:4px 0}
       <h2>How I market your home</h2>
       <p class="lead">Every listing gets the same professional presentation, from the first photo to the closing table. A few examples from my recent listings.</p>
     </div>
-    <div class="gallery reveal" id="gallery"></div>
+    <div class="gallery reveal" id="gallery">
+      <figure><img loading="lazy" src="/images/retreat-golf-aerial.jpg" alt="Drone aerial of a golf course community in fall colors, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/newbuild-exterior.jpg" alt="New construction home with white siding, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/orland-kitchen.jpg" alt="White kitchen with gray island and quartz counters in Orland Park, IL, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/retreat-sunroom.jpg" alt="Bright sunroom with vaulted ceiling, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/orland-living-room.jpg" alt="Living room with coffered ceiling and fireplace in Orland Park, IL, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/back-deck-patio.jpg" alt="Back deck and patio with fire table, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/newbuild-great-room.jpg" alt="Open great room with staircase and kitchen beyond, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/retreat-bedroom.jpg" alt="Primary bedroom with tray ceiling and large windows, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/two-story-living-room.jpg" alt="Two-story living room with hardwood floors, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/brick-two-story.jpg" alt="Brick two-story home with arched window, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/orland-entry.jpg" alt="Entry with hardwood floors and open staircase in Orland Park, IL, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/fall-front-porch.jpg" alt="Front porch decorated for fall, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/newbuild-kitchen.jpg" alt="Kitchen with dark cabinets and gas range, listing photography by Cody Starostka"></figure>
+    </div>
     <p class="swipe-hint">Swipe to see more →</p>
-    <div class="gallery more" id="galleryMore" hidden></div>
+    <div class="gallery more" id="galleryMore" hidden>
+      <figure><img loading="lazy" src="/images/open-kitchen-living.jpg" alt="Open kitchen and living area with vaulted ceiling, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/orland-bedroom.jpg" alt="Bedroom with tray ceiling in Orland Park, IL, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/newbuild-bath.jpg" alt="Bathroom with walk-in shower, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/gallery-5-cape-home-fall.jpg" alt="White cape-style home in fall, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/gallery-4-accent-wall-living-room.jpg" alt="Living room with accent wall and fireplace, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/gallery-3-split-level-home.jpg" alt="Split-level home with landscaping, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/gallery-8-tan-brick-home.jpg" alt="Tan brick home with attached garage, listing photography by Cody Starostka"></figure>
+      <figure><img loading="lazy" src="/images/gallery-9-back-deck.jpg" alt="Back deck with patio table, listing photography by Cody Starostka"></figure>
+    </div>
     <p style="text-align:center;margin:22px 0 0"><button type="button" class="btn btn-out" id="moreBtn" aria-controls="galleryMore" aria-expanded="false">See more photos</button></p>
     <div class="feat">
       <div class="reveal">
@@ -425,6 +559,7 @@ footer p{margin:4px 0}
       </div>
     </div>
     <p class="fl">Also licensed in Florida.</p>
+    <div class="guides reveal"><b>Local guides</b><ul><li><a href="/blog/best-realtor-holland-michigan-lakeshore">How to find the best realtor in Holland, Michigan</a></li><li><a href="/blog/grand-haven-zeeland-real-estate">Grand Haven and Zeeland real estate</a></li><li><a href="/blog/saugatuck-douglas-vacation-home-guide">Saugatuck and Douglas vacation home guide</a></li><li><a href="/blog/moving-from-chicago-to-west-michigan">Moving from Chicago to West Michigan</a></li><li><a href="/blog/chicago-investment-property-section-8-guide">Chicago investment properties and Section 8</a></li></ul></div>
   </div>
 </section>
 
@@ -445,7 +580,18 @@ footer p{margin:4px 0}
 <section class="band" id="faq" style="padding-top:0">
   <div class="wrap faq">
     <h2 class="reveal" style="margin-bottom:18px">Common questions</h2>
-    <div id="faqList"></div>
+    <div id="faqList">
+      <details><summary>How much does it cost to sell with you?</summary><p>Commissions are negotiable. My pricing is built to save you money compared to a traditional percentage-based listing commission, without giving up any service. Call, text or use the form and I&#x27;ll give you a quote for your home.</p></details>
+      <details><summary>Do I pay anything if my home doesn&#x27;t sell?</summary><p>No. No sale, no fee. I don&#x27;t get paid unless your home sells.</p></details>
+      <details><summary>What areas do you serve in West Michigan and Chicagoland?</summary><p>In West Michigan I work in Holland, Zeeland, Saugatuck, Douglas, Grand Haven, Spring Lake, Hudsonville, Grand Rapids and nearby towns. In Chicagoland I work in Chicago and the south and southwest suburbs, including Tinley Park, Orland Park, Homer Glen, Lemont, Palos Heights and Matteson.</p></details>
+      <details><summary>Who is a good realtor to sell my home in Holland, MI?</summary><p>Look for a local agent with a proven track record, professional photography and drone marketing, fast communication and fair pricing. I live in Holland, I&#x27;ve sold <span data-count-text="sales">116</span> homes, I&#x27;m rated 5.0 on Google, and I reply to every message within 24 hours.</p></details>
+      <details><summary>Do you work with first-time home buyers?</summary><p>Absolutely, and it&#x27;s one of my favorite parts of the job. I walk buyers through every step from pre-approval to closing, so nothing is a surprise and you feel confident at every stage.</p></details>
+      <details><summary>Can you help me relocate from Chicago to Michigan?</summary><p>Yes, this is one of my most common situations. I help clients sell their Chicago-area home and buy in West Michigan at the same time, so the move goes smoothly.</p></details>
+      <details><summary>Do you work with real estate investors?</summary><p>Yes. I work with buyers and sellers of investment properties, including single-family rentals, multi-units, fix-and-flips and Section 8 / HCV properties.</p></details>
+      <details><summary>How fast do homes sell with you?</summary><p>Every home and market is different, but the right price and strong marketing make the biggest difference. My recent Zeeland listing went under contract in 7 days at full asking price, right before the holidays.</p></details>
+      <details><summary>Is Holland, Michigan a good place to buy a vacation home?</summary><p>Yes. Holland is one of the most popular vacation home markets in the Midwest, with Lake Michigan beaches, a charming downtown and a strong short-term rental market. Saugatuck and Grand Haven nearby are also excellent options.</p></details>
+      <details><summary>How many homes have you sold?</summary><p>I&#x27;ve sold <span data-count-text="sales">116</span> homes totaling <span data-count-text="volume">$22M+</span> in sales across West Michigan and Chicagoland, including homes, vacant lots, new construction, teardown properties and flips.</p></details>
+    </div>
   </div>
 </section>
 
@@ -498,72 +644,15 @@ footer p{margin:4px 0}
 
 <script>
 {
-/* ===== UPDATE THESE TWO NUMBERS (from Homes.com) ===== */
+/* ===== UPDATE THESE TWO NUMBERS (from Homes.com). The page updates itself from them. ===== */
 const STATS = { sales: 116, volume: 22000000 };
 /* ===================================================== */
 const FORM_URL = "https://formspree.io/f/mlgzdlqq";
 
-const REVIEWS = [
-  ["Zack F.", "Honestly, where do I even begin? Cody made the entire process incredibly easy for us from start to finish. We were able to be very hands-off because he took care of everything. Selling a home can be stressful, but Cody made it feel effortless. This was, without a doubt, the easiest home-selling experience I've ever had."],
-  ["Jacklyn K.", "If you're looking for a real estate agent who genuinely cares about his clients and isn't just focused on making a commission, this is your guy! His communication was outstanding. He would proactively text me daily with updates on showings and tours so I always knew what was happening."],
-  ["Cashmere H.", "Cody helped us sell our home and he was fantastic to work with! He was very helpful and always responded very fast. He made the process very easy and kept me in the loop every step of the way."],
-  ["Ava", "As an out-of-state buyer, he helped me coordinate estimates from contractors and review a very comprehensive inspection report. When you put yourself in Cody's hands, you will definitely get an agent that works for you."],
-  ["John D.", "Cody was genuinely knowledgeable & made the whole process feel effortless. He answered every question I had with confidence and clarity, and his friendly demeanor put me completely at ease. I'd recommend him without hesitation."],
-  ["Blaine W.", "Really exceptional agent and all around person! Cody helped my family find a Southwest Michigan home in no time. Would recommend for sure and already have to a few of our friends."],
-  ["Matthew A.", "Cody has made the process very simple and I would recommend him to anyone."],
-  ["Angelica V.", "I was trying to sell my house independently. He fulfilled his promises, and the process unfolded seamlessly. He communicated effectively and served as an excellent sounding board. If you need someone trustworthy, timely, and knowledgeable, Cody is the person you want in your corner."],
-  ["Shaun V.", "Cody was a great help and always available when we needed him most. Great to work with."],
-  ["Brian R.", "Great realtor — call Cody!"]
-];
 
-const PHOTOS = [
-  ["retreat-golf-aerial.jpg", "Drone aerial of a golf course community in fall colors"],
-  ["newbuild-exterior.jpg", "New construction home with white siding"],
-  ["orland-kitchen.jpg", "White kitchen with gray island and quartz counters"],
-  ["retreat-sunroom.jpg", "Bright sunroom with vaulted ceiling"],
-  ["orland-living-room.jpg", "Living room with coffered ceiling and fireplace"],
-  ["back-deck-patio.jpg", "Back deck and patio with fire table"],
-  ["newbuild-great-room.jpg", "Open great room with staircase and kitchen beyond"],
-  ["retreat-bedroom.jpg", "Primary bedroom with tray ceiling and large windows"],
-  ["two-story-living-room.jpg", "Two-story living room with hardwood floors"],
-  ["brick-two-story.jpg", "Brick two-story home with arched window"],
-  ["orland-entry.jpg", "Entry with hardwood floors and open staircase"],
-  ["fall-front-porch.jpg", "Front porch decorated for fall"],
-  ["newbuild-kitchen.jpg", "Kitchen with dark cabinets and gas range"]
-];
-const MORE_PHOTOS = [
-  ["open-kitchen-living.jpg", "Open kitchen and living area with vaulted ceiling"],
-  ["orland-bedroom.jpg", "Bedroom with tray ceiling"],
-  ["newbuild-bath.jpg", "Bathroom with walk-in shower"],
-  ["gallery-5-cape-home-fall.jpg", "White cape-style home in fall"],
-  ["gallery-4-accent-wall-living-room.jpg", "Living room with accent wall and fireplace"],
-  ["gallery-3-split-level-home.jpg", "Split-level home with landscaping"],
-  ["gallery-8-tan-brick-home.jpg", "Tan brick home with attached garage"],
-  ["gallery-9-back-deck.jpg", "Back deck with patio table"]
-];
 
-/* Recent listings: [town, price, status ("Sold", "Active", "Pending" or ""), photo file or ""] */
-const LISTINGS = [
-  ["Grand Haven, MI", "$694,900", "Active", "listing-grand-haven.jpg"],
-  ["Spring Lake, MI", "$449,900", "Active", "listing-spring-lake.jpg"],
-  ["Zeeland, MI", "$379,000", "Active", "listing-zeeland-2.jpg"],
-  ["Zeeland, MI", "$450,000", "Sold", "listing-zeeland.jpg"],
-  ["Matteson, IL", "$387,500", "Sold", "listing-matteson.jpg"],
-  ["Orland Park, IL", "$750,000", "Sold", "orland-exterior.jpg"]
-];
 
-const FAQ = [
-  ["How much does it cost to sell with you?", "Commissions are negotiable. My pricing is built to save you money compared to a traditional percentage-based listing commission, without giving up any service. Call, text or use the form and I'll give you a quote for your home."],
-  ["Do I pay anything if my home doesn't sell?", "No. No sale, no fee. I don't get paid unless your home sells."],
-  ["Do you work with first-time home buyers?", "Absolutely, and it's one of my favorite parts of the job. I walk buyers through every step from pre-approval to closing, so nothing is a surprise and you feel confident at every stage."],
-  ["Can you help me relocate from Chicago to Michigan?", "Yes, this is one of my most common situations. I help clients sell their Chicago-area home and buy in West Michigan at the same time, so the move goes smoothly."],
-  ["Do you work with real estate investors?", "Yes. I work with buyers and sellers of investment properties, including single-family rentals, multi-units, fix-and-flips and Section 8 / HCV properties."],
-  ["How fast do homes sell with you?", "Every home and market is different, but the right price and strong marketing make the biggest difference. My recent Zeeland listing went under contract in 7 days at full asking price, right before the holidays."],
-  ["Is Holland, Michigan a good place to buy a vacation home?", "Yes. Holland is one of the most popular vacation home markets in the Midwest, with Lake Michigan beaches, a charming downtown and a strong short-term rental market. Saugatuck and Grand Haven nearby are also excellent options."],
-  ["How many homes have you sold?", "I've sold " + STATS.sales + " homes totaling $" + Math.floor(STATS.volume / 1e6) + "M+ in sales across West Michigan and Chicagoland, including homes, vacant lots, new construction, teardown properties and flips."]
-];
 
-const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const fmtVol = v => "$" + Math.floor(v / 1e6) + "M+";
 
 /* photo fallback: shows a labeled box if an image file is missing (preview) */
@@ -574,23 +663,14 @@ function placeholder(img){
   img.replaceWith(box);
 }
 
-document.getElementById("gallery").innerHTML = PHOTOS.map(([f, a]) =>
-  `<figure><img loading="lazy" src="/images/${esc(f)}" alt="${esc(a)}"></figure>`).join("");
-document.getElementById("galleryMore").innerHTML = MORE_PHOTOS.map(([f, a]) =>
-  `<figure><img loading="lazy" src="/images/${esc(f)}" alt="${esc(a)}"></figure>`).join("");
 const moreBtn = document.getElementById("moreBtn"), moreGal = document.getElementById("galleryMore");
 moreBtn.addEventListener("click", () => { const open = moreGal.hidden; moreGal.hidden = !open; moreBtn.textContent = open ? "Show fewer photos" : "See more photos"; moreBtn.setAttribute("aria-expanded", open); if (!open) document.getElementById("gallery").scrollIntoView({ behavior: "smooth", block: "start" }); });
-document.getElementById("listingGrid").innerHTML = LISTINGS.map(([t, p, s, f]) =>
-  `<article class="ls"><div class="im">${s ? `<span class="badge ${s === "Sold" ? "sold" : ""}">${esc(s.toUpperCase())}</span>` : ""}${f ? `<img loading="lazy" src="/images/${esc(f)}" alt="Listing in ${esc(t)}">` : `<div class="ph-box">Photo coming</div>`}</div><div class="tx"><span class="pr">${p ? esc(p) : "Price coming"}</span><span class="tw">${esc(t)}</span></div></article>`).join("");
-document.getElementById("rvTrack").innerHTML = REVIEWS.map(([n, t]) =>
-  `<article class="rv"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><q>${esc(t)}</q><div><div class="rv-name">${esc(n)}</div><div class="rv-src">Google review</div></div></article>`).join("");
-document.getElementById("faqList").innerHTML = FAQ.map(([q, a]) =>
-  `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("");
 document.querySelectorAll("img").forEach(img => {
   if (img.complete && img.naturalWidth === 0 && !img.src.includes("hero")) placeholder(img);
   else img.addEventListener("error", () => placeholder(img), { once: true });
 });
 document.querySelectorAll("[data-count-text=sales]").forEach(e => e.textContent = STATS.sales);
+document.querySelectorAll("[data-count-text=volume]").forEach(e => e.textContent = fmtVol(STATS.volume));
 
 /* savings calculator */
 const cp = document.getElementById("calcPrice"), money = n => "$" + Math.round(n).toLocaleString("en-US");
