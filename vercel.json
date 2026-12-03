@@ -1,4 +1,8 @@
 {
+  "redirects": [
+    { "source": "/west-michigan", "destination": "/", "permanent": true },
+    { "source": "/west-michigan/", "destination": "/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/(.+)", "destination": "/app.html" }
   ]
