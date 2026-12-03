@@ -134,7 +134,7 @@ function BlogList() {
       ].join(" ")}</style>
 
       <div className="blog-header" style={{background:navy,padding:"100px 40px 60px",textAlign:"center"}}>
-        <Link to="/" style={{fontSize:14,color:"rgba(255,255,255,0.6)",display:"inline-block",marginBottom:16}}>&#8592; Back to Home</Link>
+        <a href="/" style={{fontSize:14,color:"rgba(255,255,255,0.6)",display:"inline-block",marginBottom:16}}>&#8592; Back to Home</a>
         <h1 style={{fontFamily:"serif",fontSize:"clamp(28px,4vw,48px)",color:white,marginBottom:12}}>Market Insights</h1>
         <p style={{fontWeight:300,fontSize:15,color:"rgba(255,255,255,0.7)",maxWidth:500,margin:"0 auto"}}>Local knowledge, market trends, and buying guides from Cody Starostka — licensed in IL, MI, and FL.</p>
       </div>
@@ -235,7 +235,7 @@ function BlogPost({ slug }) {
           <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
             <a href="tel:+16162519092" style={{textDecoration:"none"}}><button style={{background:gold,color:white,border:"none",padding:"12px 24px",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>West Michigan (616) 251-9092</button></a>
             <a href="tel:+17083109619" style={{textDecoration:"none"}}><button style={{background:gold,color:white,border:"none",padding:"12px 24px",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Chicagoland (708) 310-9619</button></a>
-            <Link to="/" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"12px 24px",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Visit My Website</button></Link>
+            <a href="/" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"12px 24px",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Visit My Website</button></a>
           </div>
         </div>
       </div>

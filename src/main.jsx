@@ -6,6 +6,13 @@ import { BlogList, BlogPost, BLOG_POSTS } from "./Blog.jsx";
 import AxonGroup from "./AxonGroup.jsx";
 import WestMichigan from "./WestMichigan.jsx";
 
+// The live homepage is the plain HTML page (public/index.html), not the old React App.
+// If the visitor reaches "/" inside the React pages (Back button or a link), load the real homepage.
+function HomeReload() {
+  React.useEffect(function () { window.location.reload(); }, []);
+  return null;
+}
+
 function BlogPostWrapper() {
   var params = useParams();
   return <BlogPost slug={params.slug} />;
@@ -49,7 +56,7 @@ ReactDOM.createRoot(document.getElementById("root")).render(
     <BrowserRouter>
       <Seo />
       <Routes>
-        <Route path="/" element={<App />} />
+        <Route path="/" element={<HomeReload />} />
         <Route path="/blog" element={<BlogList />} />
         <Route path="/blog/:slug" element={<BlogPostWrapper />} />
         <Route path="/axon-group" element={<AxonGroup />} />

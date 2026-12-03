@@ -60,7 +60,7 @@ export default function AxonGroup() {
 
       {/* HEADER */}
       <div className="axon-header" style={{background:navy,padding:"100px 40px 60px",textAlign:"center"}}>
-        <Link to="/" style={{fontSize:14,color:"rgba(255,255,255,0.6)",display:"inline-block",marginBottom:16}}>&#8592; Back to CodyStarostka.com</Link>
+        <a href="/" style={{fontSize:14,color:"rgba(255,255,255,0.6)",display:"inline-block",marginBottom:16}}>&#8592; Back to CodyStarostka.com</a>
         <div style={{fontSize:11,letterSpacing:"0.18em",textTransform:"uppercase",color:"#f8c060",marginBottom:12}}>Chicagoland Real Estate</div>
         <h1 style={{fontFamily:"serif",fontSize:"clamp(32px,4.5vw,52px)",color:white,marginBottom:14}}>The Axon Group</h1>
         <p style={{fontWeight:300,fontSize:16,color:"rgba(255,255,255,0.72)",maxWidth:600,margin:"0 auto",lineHeight:1.8}}>Illinois highest-volume eXp Realty team. Specializing in residential, commercial, and investment real estate across the Chicagoland area. Top 1% performer in our market.</p>
@@ -125,7 +125,7 @@ export default function AxonGroup() {
             <p style={{fontWeight:300,fontSize:14,lineHeight:1.85,color:"rgba(255,255,255,0.78)",marginBottom:20}}>As a member of The Axon Group, I bring the resources, network, and deal flow of Illinois top eXp team to every client I work with — while also offering something most team members do not: licenses in Michigan and Florida. This means I can help Chicagoland clients who want to buy a vacation home on the Michigan lakeshore or invest in Southwest Florida without needing to find a second agent in a market they do not know.</p>
             <p style={{fontWeight:300,fontSize:14,lineHeight:1.85,color:"rgba(255,255,255,0.78)",marginBottom:24}}>Whether you are buying your first home in the Chicago suburbs, selling an investment property, or exploring opportunities across state lines — you get the backing of a top 1% team with the personal attention of a dedicated agent.</p>
             <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
-              <Link to="/" style={{textDecoration:"none"}}><button className="gbtn">View My Website</button></Link>
+              <a href="/" style={{textDecoration:"none"}}><button className="gbtn">View My Website</button></a>
               <a href="tel:+16162519092" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"13px 22px",fontSize:13,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>West Michigan (616) 251-9092</button></a>
               <a href="tel:+17083109619" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"13px 22px",fontSize:13,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Chicagoland (708) 310-9619</button></a>
             </div>
