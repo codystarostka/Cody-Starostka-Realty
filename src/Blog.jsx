@@ -170,6 +170,8 @@ function BlogList() {
         <div style={{fontFamily:"serif",fontSize:17,color:white,marginBottom:5}}>Cody Starostka</div>
         <div style={{fontSize:12,color:"rgba(255,255,255,0.55)",marginBottom:6}}>eXp Realty · Licensed in Illinois · Michigan · Florida</div>
         <div style={{fontSize:12,marginBottom:8}}>
+          <a href="tel:+16162519092" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(616) 251-9092</a>
+          <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
           <a href="tel:+17083109619" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(708) 310-9619</a>
           <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
           <a href="mailto:codystarostka@gmail.com" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>codystarostka@gmail.com</a>
@@ -231,7 +233,8 @@ function BlogPost({ slug }) {
           <h3 style={{fontFamily:"serif",fontSize:22,color:white,marginBottom:10}}>Ready to Talk?</h3>
           <p style={{fontWeight:300,fontSize:14,color:"rgba(255,255,255,0.7)",lineHeight:1.8,marginBottom:20}}>Whether you are buying, selling, investing, or just have questions about any of my markets — reach out. No pressure, no obligation.</p>
           <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
-            <a href="tel:+17083109619" style={{textDecoration:"none"}}><button style={{background:gold,color:white,border:"none",padding:"12px 24px",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Call (708) 310-9619</button></a>
+            <a href="tel:+16162519092" style={{textDecoration:"none"}}><button style={{background:gold,color:white,border:"none",padding:"12px 24px",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>West Michigan (616) 251-9092</button></a>
+            <a href="tel:+17083109619" style={{textDecoration:"none"}}><button style={{background:gold,color:white,border:"none",padding:"12px 24px",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Chicagoland (708) 310-9619</button></a>
             <Link to="/" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"12px 24px",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Visit My Website</button></Link>
           </div>
         </div>
@@ -241,6 +244,8 @@ function BlogPost({ slug }) {
         <div style={{fontFamily:"serif",fontSize:17,color:white,marginBottom:5}}>Cody Starostka</div>
         <div style={{fontSize:12,color:"rgba(255,255,255,0.55)",marginBottom:6}}>eXp Realty · Licensed in Illinois · Michigan · Florida</div>
         <div style={{fontSize:12,marginBottom:8}}>
+          <a href="tel:+16162519092" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(616) 251-9092</a>
+          <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
           <a href="tel:+17083109619" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(708) 310-9619</a>
           <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
           <a href="mailto:codystarostka@gmail.com" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>codystarostka@gmail.com</a>

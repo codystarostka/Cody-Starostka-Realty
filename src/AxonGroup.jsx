@@ -28,7 +28,7 @@ const TEAM_STATS = [
 ];
 
 const TEAM_MEMBERS = [
-  { name: "Cody Starostka", role: "Agent - IL - MI - FL", phone: "(708) 310-9619", highlight: true },
+  { name: "Cody Starostka", role: "Agent - IL - MI - FL", phone: "(616) 251-9092 · (708) 310-9619", highlight: true },
   { name: "Daniel Madrigal", role: "Agent", phone: "(312) 722-1129" },
   { name: "Alejandro Martinez", role: "Agent", phone: "(708) 724-3238" },
   { name: "Paul De Luca", role: "Agent", phone: "(847) 702-4745" },
@@ -126,7 +126,8 @@ export default function AxonGroup() {
             <p style={{fontWeight:300,fontSize:14,lineHeight:1.85,color:"rgba(255,255,255,0.78)",marginBottom:24}}>Whether you are buying your first home in the Chicago suburbs, selling an investment property, or exploring opportunities across state lines — you get the backing of a top 1% team with the personal attention of a dedicated agent.</p>
             <div style={{display:"flex",gap:12,flexWrap:"wrap"}}>
               <Link to="/" style={{textDecoration:"none"}}><button className="gbtn">View My Website</button></Link>
-              <a href="tel:+17083109619" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"13px 22px",fontSize:13,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Call (708) 310-9619</button></a>
+              <a href="tel:+16162519092" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"13px 22px",fontSize:13,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>West Michigan (616) 251-9092</button></a>
+              <a href="tel:+17083109619" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"13px 22px",fontSize:13,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Chicagoland (708) 310-9619</button></a>
             </div>
           </div>
         </FadeIn>
@@ -166,7 +167,8 @@ export default function AxonGroup() {
           <h2 style={{fontFamily:"serif",fontSize:"clamp(22px,3vw,34px)",color:white,marginBottom:12}}>Ready to Work With The Axon Group?</h2>
           <p style={{fontWeight:300,fontSize:14,color:"rgba(255,255,255,0.7)",lineHeight:1.8,marginBottom:24}}>Whether you are buying, selling, or investing in Chicagoland — reach out to Cody directly or visit The Axon Group website to learn more about the team.</p>
           <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
-            <a href="tel:+17083109619" style={{textDecoration:"none"}}><button className="gbtn">Call Cody (708) 310-9619</button></a>
+            <a href="tel:+16162519092" style={{textDecoration:"none"}}><button className="gbtn">West Michigan (616) 251-9092</button></a>
+            <a href="tel:+17083109619" style={{textDecoration:"none"}}><button className="gbtn">Chicagoland (708) 310-9619</button></a>
             <a href="https://www.theaxongroup.com" target="_blank" rel="noopener noreferrer" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"13px 22px",fontSize:13,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>TheAxonGroup.com</button></a>
           </div>
         </div>
@@ -177,6 +179,8 @@ export default function AxonGroup() {
         <div style={{fontFamily:"serif",fontSize:17,color:white,marginBottom:5}}>Cody Starostka</div>
         <div style={{fontSize:12,color:"rgba(255,255,255,0.55)",marginBottom:6}}>The Axon Group · eXp Realty · Licensed in Illinois · Michigan · Florida</div>
         <div style={{fontSize:12,marginBottom:8}}>
+          <a href="tel:+16162519092" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(616) 251-9092</a>
+          <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
           <a href="tel:+17083109619" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(708) 310-9619</a>
           <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
           <a href="mailto:codystarostka@gmail.com" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>codystarostka@gmail.com</a>

@@ -476,6 +476,8 @@ export default function WestMichigan() {
         <div style={{fontSize:12,color:"rgba(255,255,255,0.55)",marginBottom:6}}>eXp Realty · Licensed in Michigan</div>
         <div style={{fontSize:12,marginBottom:8}}>
           <a href="tel:+16162519092" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(616) 251-9092</a>
+          <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
+          <a href="tel:+17083109619" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(708) 310-9619</a>
           <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>.</span>
           <a href="mailto:codystarostka@gmail.com" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>codystarostka@gmail.com</a>
         </div>
