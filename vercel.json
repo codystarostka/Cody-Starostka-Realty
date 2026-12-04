@@ -1,9 +1,18 @@
 {
+  "cleanUrls": true,
+  "trailingSlash": false,
   "redirects": [
     { "source": "/west-michigan", "destination": "/", "permanent": true },
-    { "source": "/west-michigan/", "destination": "/", "permanent": true }
+    { "source": "/app", "destination": "/", "permanent": true }
   ],
-  "rewrites": [
-    { "source": "/(.+)", "destination": "/app.html" }
+  "headers": [
+    {
+      "source": "/images/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }]
+    },
+    {
+      "source": "/css/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    }
   ]
 }
