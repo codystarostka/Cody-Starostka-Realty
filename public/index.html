@@ -404,8 +404,8 @@ footer p{margin:4px 0}
 
 <section class="results" aria-label="Results">
   <div class="wrap">
-    <div class="stat"><b data-count="sales">116+</b><span>Successful closings</span></div>
-    <div class="stat"><b data-count="volume">$22M+</b><span>In sales volume</span></div>
+    <div class="stat"><b data-count="sales">117</b><span>Successful closings</span></div>
+    <div class="stat"><b data-count="volume">$22M</b><span>In sales volume</span></div>
     <div class="stat"><b>5.0★</b><span>Google rating</span></div>
     <div class="stat"><b>24 hr</b><span>Reply to every inquiry</span></div>
   </div>
@@ -657,7 +657,7 @@ footer p{margin:4px 0}
 <script>
 {
 /* ===== UPDATE THESE TWO NUMBERS (from Homes.com). They drive the count-up counters only; written text keeps "over 115". ===== */
-const STATS = { sales: 116, volume: 22000000 }; /* Homes.com, Dec 8 2026: 116 closed sales, $22M total value */
+const STATS = { sales: 117, volume: 22000000 }; /* Dec 8 2026: 117 homes sold, $22M total value */
 /* ===================================================== */
 const FORM_URL = "https://formspree.io/f/mlgzdlqq";
 
@@ -716,7 +716,7 @@ function runCounters(){
   const els = document.querySelectorAll("[data-count]");
   const show = p => els.forEach(el => {
     const k = el.dataset.count, v = STATS[k] * p;
-    el.textContent = k === "volume" ? fmtVol(v) : Math.round(v) + "+";
+    el.textContent = k === "volume" ? "$" + Math.floor(v / 1e6) + "M" : Math.round(v);
   });
   if (reduce) return show(1);
   const t0 = performance.now(), dur = 2000;
