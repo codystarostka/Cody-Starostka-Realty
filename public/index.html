@@ -404,7 +404,7 @@ footer p{margin:4px 0}
 
 <section class="results" aria-label="Results">
   <div class="wrap">
-    <div class="stat"><b data-count="sales">115+</b><span>Successful closings</span></div>
+    <div class="stat"><b data-count="sales">116+</b><span>Successful closings</span></div>
     <div class="stat"><b data-count="volume">$22M+</b><span>In sales volume</span></div>
     <div class="stat"><b>5.0★</b><span>Google rating</span></div>
     <div class="stat"><b>24 hr</b><span>Reply to every inquiry</span></div>
@@ -656,8 +656,8 @@ footer p{margin:4px 0}
 
 <script>
 {
-/* ===== UPDATE THESE TWO NUMBERS (from Homes.com). The page updates itself from them. ===== */
-const STATS = { sales: 115, volume: 22000000 };
+/* ===== UPDATE THESE TWO NUMBERS (from Homes.com). They drive the count-up counters only; written text keeps "over 115". ===== */
+const STATS = { sales: 116, volume: 22000000 }; /* Homes.com, Dec 8 2026: 116 closed sales, $22M total value */
 /* ===================================================== */
 const FORM_URL = "https://formspree.io/f/mlgzdlqq";
 
@@ -681,8 +681,6 @@ document.querySelectorAll("img").forEach(img => {
   if (img.complete && img.naturalWidth === 0 && !img.src.includes("hero")) placeholder(img);
   else img.addEventListener("error", () => placeholder(img), { once: true });
 });
-document.querySelectorAll("[data-count-text=sales]").forEach(e => e.textContent = STATS.sales);
-document.querySelectorAll("[data-count-text=volume]").forEach(e => e.textContent = fmtVol(STATS.volume));
 
 /* savings calculator */
 const cp = document.getElementById("calcPrice"), money = n => "$" + Math.round(n).toLocaleString("en-US");
