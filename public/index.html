@@ -221,16 +221,22 @@ h2{font-size:clamp(30px,4vw,44px);color:var(--navy)}
 .rv-nav button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--navy)}
 .rv-nav a{margin-left:auto;font-weight:700;color:var(--navy)}
 /* listings */
-.lst{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:34px}
-@media(max-width:620px){.lst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:34px}
+@media(max-width:1000px){.lst{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.lst{gap:12px}.ls .tx{padding:12px 12px}}
 .ls{border-radius:12px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(30,58,95,.06)}
 .ls .im{aspect-ratio:4/3;position:relative;background:#d8dee6;overflow:hidden}
 .ls .im img{width:100%;height:100%;object-fit:cover}
 .ls .badge{position:absolute;top:10px;left:10px;background:var(--navy);color:#fff;font-size:12px;font-weight:900;letter-spacing:.06em;padding:5px 10px;border-radius:4px;z-index:1}
 .ls .badge.sold{background:var(--gold)}
+.ls .badge.pending{background:#b4532a}
+.ls .badge.rent{background:#2f6f5e}
 .ls .tx{padding:16px 18px}
 .ls .pr{font-family:"Playfair Display",serif;font-size:clamp(20px,2vw,24px);color:var(--navy);display:block;white-space:nowrap}
-.ls .tw{color:var(--mute);font-size:15px}
+.ls .pr small{font-size:.6em;color:var(--mute)}
+.ls .ad{display:block;font-weight:700;color:var(--ink,#1f2a37);font-size:15px;margin-top:2px}
+.ls .tw{display:block;color:var(--mute);font-size:15px}
+.ls .nt{display:block;margin-top:8px;font-size:13px;font-weight:700;color:#8a5f1c}
 /* savings */
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
 .calc-box{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:26px}
@@ -437,7 +443,7 @@ footer p{margin:4px 0}
     <div class="reveal">
       <h2>Meet Cody</h2>
       <p class="lead" style="max-width:none">I grew up around real estate, with family in the business, but some of my most important lessons came from somewhere else. Every summer I did concrete work with my father's construction company. Long days of hard, physical work taught me how much effort goes into every dollar, and that's exactly why I don't believe sellers should hand over a big chunk of their equity just to sell their home.</p>
-      <p class="lead" style="max-width:none">Most listing agents charge a typical 2.5–3% of your sale price. My pricing is built to cost you less, so you keep more of what you've worked for, while still getting my full listing service: professional photography, drone aerials, targeted marketing, regular updates on showings and feedback, and negotiation all the way through closing. With over <span data-count-text="sales">115</span> successful closings, I've seen most of what can go wrong in a deal, and I know how to keep yours moving. Ultimately, my goal is to save both buyers and sellers as much money as possible.</p>
+      <p class="lead" style="max-width:none">Most listing agents charge a typical 2.5–3% of your sale price. My pricing is built to cost you less, so you keep more of what you've worked for, while still getting my full listing service: professional photography, drone aerials, targeted marketing, regular updates on showings and feedback, and negotiation all the way through closing. I've sold over 115 homes across West Michigan and Chicagoland, so I've seen most of what can go wrong in a deal, and I know how to keep yours moving. Ultimately, my goal is to save both buyers and sellers as much money as possible.</p>
       <p class="lead" style="max-width:none">I live in Holland and work with buyers and sellers across West Michigan and Chicagoland. In Chicagoland, I'm part of The Axon Group, eXp Realty's #1 team in Illinois. Call or text me anytime. I reply to every message within 24 hours.</p>
       <p style="margin-top:22px"><a class="btn btn-gold" href="#contact">Get a free home value estimate</a></p>
     </div>
@@ -448,12 +454,14 @@ footer p{margin:4px 0}
   <div class="wrap">
     <div class="reveal"><h2>Recent listings</h2><p class="lead">A few of the homes I've recently listed and sold across West Michigan and Chicagoland.</p></div>
     <div class="lst" id="listingGrid">
-      <article class="ls"><div class="im"><span class="badge ">ACTIVE</span><img loading="lazy" src="/images/listing-grand-haven.jpg" alt="Home in Grand Haven, MI listed by Cody Starostka"></div><div class="tx"><span class="pr">$694,900</span><span class="tw">Grand Haven, MI</span></div></article>
-      <article class="ls"><div class="im"><span class="badge ">ACTIVE</span><img loading="lazy" src="/images/listing-spring-lake.jpg" alt="Home in Spring Lake, MI listed by Cody Starostka"></div><div class="tx"><span class="pr">$449,900</span><span class="tw">Spring Lake, MI</span></div></article>
-      <article class="ls"><div class="im"><span class="badge ">ACTIVE</span><img loading="lazy" src="/images/listing-zeeland-2.jpg" alt="Home in Zeeland, MI listed by Cody Starostka"></div><div class="tx"><span class="pr">$379,000</span><span class="tw">Zeeland, MI</span></div></article>
-      <article class="ls"><div class="im"><span class="badge sold">SOLD</span><img loading="lazy" src="/images/listing-zeeland.jpg" alt="Home in Zeeland, MI sold by Cody Starostka"></div><div class="tx"><span class="pr">$450,000</span><span class="tw">Zeeland, MI</span></div></article>
-      <article class="ls"><div class="im"><span class="badge sold">SOLD</span><img loading="lazy" src="/images/listing-matteson.jpg" alt="Home in Matteson, IL sold by Cody Starostka"></div><div class="tx"><span class="pr">$387,500</span><span class="tw">Matteson, IL</span></div></article>
-      <article class="ls"><div class="im"><span class="badge sold">SOLD</span><img loading="lazy" src="/images/orland-exterior.jpg" alt="Home in Orland Park, IL sold by Cody Starostka"></div><div class="tx"><span class="pr">$750,000</span><span class="tw">Orland Park, IL</span></div></article>
+      <article class="ls"><div class="im"><span class="badge ">ACTIVE</span><img loading="lazy" src="/images/listing-muskegon.jpg" alt="674 Terrace Point Dr, Muskegon, MI, listed by Cody Starostka"></div><div class="tx"><span class="pr">$524,900</span><span class="ad">674 Terrace Point Dr</span><span class="tw">Muskegon, MI 49440</span></div></article>
+      <article class="ls"><div class="im"><span class="badge ">ACTIVE</span><img loading="lazy" src="/images/listing-spring-lake.jpg" alt="15969 Lone Pine Ct, Spring Lake, MI, listed by Cody Starostka"></div><div class="tx"><span class="pr">$449,900</span><span class="ad">15969 Lone Pine Ct</span><span class="tw">Spring Lake, MI 49456</span></div></article>
+      <article class="ls"><div class="im"><span class="badge ">ACTIVE</span><img loading="lazy" src="/images/listing-zeeland-2.jpg" alt="11040 Canyon Creek Dr, Zeeland, MI, listed by Cody Starostka"></div><div class="tx"><span class="pr">$379,000</span><span class="ad">11040 Canyon Creek Dr</span><span class="tw">Zeeland, MI 49464</span></div></article>
+      <article class="ls"><div class="im"><span class="badge pending">PENDING</span><img loading="lazy" src="/images/listing-grand-haven.jpg" alt="12525 Retreat Dr, Grand Haven, MI, listed by Cody Starostka"></div><div class="tx"><span class="pr">$694,900</span><span class="ad">12525 Retreat Dr</span><span class="tw">Grand Haven, MI 49417</span></div></article>
+      <article class="ls"><div class="im"><span class="badge rent">FOR RENT</span><img loading="lazy" src="/images/listing-caledonia-rental.jpg" alt="5555 Mammoth Dr SE, Caledonia, MI, for rent through Cody Starostka"></div><div class="tx"><span class="pr">$3,500<small>/mo</small></span><span class="ad">5555 Mammoth Dr SE</span><span class="tw">Caledonia, MI 49316</span></div></article>
+      <article class="ls"><div class="im"><span class="badge sold">SOLD</span><img loading="lazy" src="/images/listing-zeeland.jpg" alt="3758 Caribou Dr, Zeeland, MI, sold by Cody Starostka"></div><div class="tx"><span class="pr">$450,000</span><span class="ad">3758 Caribou Dr</span><span class="tw">Zeeland, MI 49464</span><span class="nt">Sold at full asking price</span></div></article>
+      <article class="ls"><div class="im"><span class="badge sold">SOLD</span><img loading="lazy" src="/images/listing-matteson.jpg" alt="21154 Whitney Dr, Matteson, IL, sold by Cody Starostka"></div><div class="tx"><span class="pr">$387,500</span><span class="ad">21154 Whitney Dr</span><span class="tw">Matteson, IL 60443</span></div></article>
+      <article class="ls"><div class="im"><span class="badge sold">SOLD</span><img loading="lazy" src="/images/orland-exterior.jpg" alt="13211 S 88th Ave, Orland Park, IL, sold by Cody Starostka"></div><div class="tx"><span class="pr">$750,000</span><span class="ad">13211 S 88th Ave</span><span class="tw">Orland Park, IL 60462</span></div></article>
     </div>
   </div>
 </section>
