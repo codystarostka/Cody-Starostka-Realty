@@ -1,14 +1,14 @@
-import { useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import { Header, Footer, MobileBar, Crumbs, CallBox, GOOGLE } from "./Site.jsx";
+import WEST_MICHIGAN_POSTS from "./posts-west-michigan.js";
 
-const navy = "#1e3a5f", gold = "#e07b00", cream = "#faf7f2", white = "#ffffff", lightGray = "#f3f0eb", muted = "#6b6050", textC = "#1a1510", border = "#e2d9ce";
-
-const BLOG_POSTS = [
+const OLDER_POSTS = [
   {
     slug: "best-realtor-holland-michigan-lakeshore",
     title: "How to Find the Best Realtor in Holland, Michigan for Lakeshore Homes",
     date: "April 2026",
-    category: "West Michigan",
+    category: "Local Guides",
     hero: "/images/blog/best-realtor-holland-michigan-lakeshore.jpg",
     excerpt: "Buying a home on the West Michigan lakeshore is one of the best lifestyle decisions you can make — but finding the right agent matters. Here is what to look for.",
     content: [
@@ -25,7 +25,7 @@ const BLOG_POSTS = [
     slug: "saugatuck-douglas-vacation-home-guide",
     title: "Saugatuck and Douglas: The Complete Vacation Home Buying Guide",
     date: "April 2026",
-    category: "West Michigan",
+    category: "Local Guides",
     hero: "/images/blog/saugatuck-douglas-vacation-home-guide.jpg",
     excerpt: "Saugatuck and Douglas are two of Michigan's most charming small towns. Here is everything you need to know about buying a vacation home there.",
     content: [
@@ -41,7 +41,7 @@ const BLOG_POSTS = [
     slug: "grand-haven-zeeland-real-estate",
     title: "Grand Haven and Zeeland: Hidden Gems of West Michigan Real Estate",
     date: "April 2026",
-    category: "West Michigan",
+    category: "Local Guides",
     hero: "/images/blog/grand-haven-zeeland-real-estate.jpg",
     excerpt: "Grand Haven and Zeeland offer incredible value compared to Holland and Saugatuck. Here is why smart buyers are looking at these West Michigan communities.",
     content: [
@@ -106,154 +106,121 @@ const BLOG_POSTS = [
   }
 ];
 
-function FadeIn({ children, delay }) {
-  // CSS-only fade so the text is in the page HTML and visible to Google before any script runs
-  var d = delay || 0;
+const BLOG_POSTS = WEST_MICHIGAN_POSTS.concat(OLDER_POSTS);
+const CATEGORIES = ["All", "Sellers", "Buyers", "Local Guides", "Relocation", "Chicagoland", "SW Florida"];
+
+function Byline() {
   return (
-    <div className="fadein" style={{ animationDelay: d + "s" }}>
-      {children}
+    <div className="byline">
+      <img src="/images/cody-headshot-face.jpg" alt="Cody Starostka, West Michigan realtor" width="56" height="56" />
+      <div>
+        <b>Cody Starostka</b>
+        <span>REALTOR®, eXp Realty · Over 115 homes sold · <a href={GOOGLE} target="_blank" rel="noopener"><span className="stars">★★★★★</span> 5.0 on Google</a></span>
+      </div>
     </div>
+  );
+}
+
+function PostCard({ post, feature }) {
+  return (
+    <Link to={"/blog/" + post.slug} className={"post-card fadein" + (feature ? " feature" : "")}>
+      <img src={post.hero} alt="" loading={feature ? "eager" : "lazy"} />
+      <div className="pc">
+        <div className="pm"><b>{post.category}</b><span>{post.date}</span></div>
+        <h3>{post.title}</h3>
+        <p>{post.excerpt}</p>
+        <span className="more">Read article →</span>
+      </div>
+    </Link>
   );
 }
 
 function BlogList() {
+  var s = useState("All");
+  var cat = s[0], setCat = s[1];
+  var list = cat === "All" ? BLOG_POSTS : BLOG_POSTS.filter(function (p) { return p.category === cat; });
   return (
-    <div style={{fontFamily:"Georgia, serif",background:cream,color:textC,minHeight:"100vh"}}>
-      <style dangerouslySetInnerHTML={{__html:[
-        "@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');",
-        "* { box-sizing:border-box; margin:0; padding:0; }",
-        "a { text-decoration:none; }",
-        "@keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } } .fadein { animation:fadeUp 0.5s ease both; }",
-        "@media(max-width:768px){ .blog-grid { grid-template-columns:1fr !important; } .blog-header { padding:80px 20px 40px !important; } .blog-body { padding:40px 20px !important; } }"
-      ].join(" ")}} />
-
-      <div className="blog-header" style={{background:navy,padding:"100px 40px 60px",textAlign:"center"}}>
-        <a href="/" style={{fontSize:14,color:"rgba(255,255,255,0.6)",display:"inline-block",marginBottom:16}}>&#8592; Back to Home</a>
-        <h1 style={{fontFamily:"serif",fontSize:"clamp(28px,4vw,48px)",color:white,marginBottom:12}}>Market Insights</h1>
-        <p style={{fontWeight:300,fontSize:15,color:"rgba(255,255,255,0.7)",maxWidth:500,margin:"0 auto"}}>Local knowledge, market trends, and buying guides from Cody Starostka — licensed in IL, MI, and FL.</p>
-      </div>
-
-      <div className="blog-body" style={{maxWidth:1100,margin:"0 auto",padding:"60px 40px"}}>
-        <div className="blog-grid" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:24}}>
-          {BLOG_POSTS.map(function(post, i) {
-            return (
-              <FadeIn key={post.slug} delay={i * 0.08}>
-                <Link to={"/blog/" + post.slug} style={{display:"block"}}>
-                  <div style={{background:white,border:"1px solid "+border,borderRadius:12,overflow:"hidden",transition:"transform 0.2s,box-shadow 0.2s",cursor:"pointer"}}
-                    onMouseOver={function(e){e.currentTarget.style.transform="translateY(-4px)";e.currentTarget.style.boxShadow="0 12px 32px rgba(0,0,0,0.1)";}}
-                    onMouseOut={function(e){e.currentTarget.style.transform="translateY(0)";e.currentTarget.style.boxShadow="none";}}>
-                    <img src={post.hero} alt={post.title} style={{width:"100%",height:180,objectFit:"cover"}} />
-                    <div style={{padding:"20px 22px"}}>
-                      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:10}}>
-                        <span style={{fontSize:10,letterSpacing:"0.12em",textTransform:"uppercase",color:gold,fontWeight:700}}>{post.category}</span>
-                        <span style={{fontSize:11,color:muted}}>{post.date}</span>
-                      </div>
-                      <h3 style={{fontFamily:"serif",fontSize:17,color:navy,lineHeight:1.4,marginBottom:10}}>{post.title}</h3>
-                      <p style={{fontWeight:300,fontSize:13,color:muted,lineHeight:1.7}}>{post.excerpt}</p>
-                      <div style={{marginTop:14,fontSize:12,color:gold,fontWeight:700}}>Read More &#8594;</div>
-                    </div>
-                  </div>
-                </Link>
-              </FadeIn>
-            );
-          })}
+    <>
+      <Header active="blog" />
+      <section className="phero">
+        <img src="/images/hero-fall-aerial.jpg" alt="Aerial view of West Michigan in the fall" />
+        <div className="wrap">
+          <span className="pill">Real estate blog</span>
+          <h1 style={{ marginTop: 14 }}>West Michigan &amp; Chicagoland Real Estate Guides</h1>
+          <p>Straight answers for buyers and sellers in Holland, Zeeland, Saugatuck, Grand Haven, Spring Lake, Hudsonville, Byron Center, Grand Rapids and Chicagoland.</p>
+          <div className="ctas"><a className="btn btn-gold" href="/#contact">Free home value</a><a className="btn btn-line" href="/">Back to home</a></div>
         </div>
-      </div>
-
-      <footer style={{background:navy,padding:"30px 40px",textAlign:"center"}}>
-        <div style={{fontFamily:"serif",fontSize:17,color:white,marginBottom:5}}>Cody Starostka</div>
-        <div style={{fontSize:12,color:"rgba(255,255,255,0.55)",marginBottom:6}}>eXp Realty · Licensed in Illinois · Michigan · Florida</div>
-        <div style={{fontSize:12,marginBottom:8}}>
-          <a href="tel:+16162519092" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(616) 251-9092</a>
-          <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
-          <a href="tel:+17083109619" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(708) 310-9619</a>
-          <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
-          <a href="mailto:cody.starostka@exprealty.com" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>cody.starostka@exprealty.com</a>
-          <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
-          <a href="https://www.google.com/maps?cid=15263498559114892402" target="_blank" rel="noopener" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>Google reviews</a>
+      </section>
+      <Crumbs items={[["Home", "/"], ["Blog"]]} />
+      <main className="band" style={{ paddingTop: 28 }}>
+        <div className="wrap">
+          <div className="chips" role="group" aria-label="Filter articles">
+            {CATEGORIES.map(function (c) {
+              return <button key={c} type="button" className={"chip" + (c === cat ? " on" : "")} aria-pressed={c === cat} onClick={function () { setCat(c); }}>{c}</button>;
+            })}
+          </div>
+          <div className="grid">
+            {list.map(function (post, i) { return <PostCard key={post.slug} post={post} feature={i === 0} />; })}
+          </div>
+          <CallBox />
         </div>
-        <div style={{fontSize:10,color:"rgba(255,255,255,0.35)",lineHeight:1.8}}>
-          IL License #475199260 · The Axon Group, eXp Realty · MI License #6501470306 · eXp Realty · FL License #SL3637841 · eXp Realty
-        </div>
-      </footer>
-    </div>
+      </main>
+      <Footer />
+      <MobileBar />
+    </>
   );
 }
 
 function BlogPost({ slug }) {
-  var post = BLOG_POSTS.find(function(p) { return p.slug === slug; });
-  if (!post) return <div style={{padding:100,textAlign:"center"}}>Post not found. <Link to="/blog" style={{color:gold}}>Back to blog</Link></div>;
-
-  useEffect(function() { window.scrollTo(0, 0); }, [slug]);
-
+  var post = BLOG_POSTS.find(function (p) { return p.slug === slug; });
+  useEffect(function () { window.scrollTo(0, 0); }, [slug]);
+  if (!post) {
+    return (
+      <>
+        <Header active="blog" />
+        <main className="band"><div className="wrap narrow"><h1 className="sec-h">Article not found</h1><p className="lead"><Link to="/blog">See all articles</Link> or <a href="/">go back home</a>.</p></div></main>
+        <Footer />
+      </>
+    );
+  }
+  var related = BLOG_POSTS.filter(function (p) { return p.slug !== post.slug && p.category === post.category; })
+    .concat(BLOG_POSTS.filter(function (p) { return p.slug !== post.slug && p.category !== post.category; }))
+    .slice(0, 3);
   return (
-    <div style={{fontFamily:"Georgia, serif",background:cream,color:textC,minHeight:"100vh"}}>
-      <style dangerouslySetInnerHTML={{__html:[
-        "@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap');",
-        "* { box-sizing:border-box; margin:0; padding:0; }",
-        "a { text-decoration:none; }",
-        "@keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } } .fadein { animation:fadeUp 0.5s ease both; }",
-        "@media(max-width:768px){ .post-header { padding:80px 20px 40px !important; } .post-body { padding:40px 20px !important; } }"
-      ].join(" ")}} />
-
-      <div style={{position:"relative",overflow:"hidden"}}>
-        <img src={post.hero} alt={post.title} style={{width:"100%",height:400,objectFit:"cover"}} />
-        <div style={{position:"absolute",inset:0,background:"linear-gradient(to top, rgba(10,20,40,0.85) 0%, rgba(10,20,40,0.3) 100%)"}} />
-        <div className="post-header" style={{position:"absolute",bottom:0,left:0,right:0,padding:"40px 60px"}}>
-          <Link to="/blog" style={{fontSize:13,color:"rgba(255,255,255,0.6)",display:"inline-block",marginBottom:14}}>&#8592; All Articles</Link>
-          <div style={{display:"flex",gap:12,alignItems:"center",marginBottom:12}}>
-            <span style={{fontSize:10,letterSpacing:"0.12em",textTransform:"uppercase",color:"#f8c060",fontWeight:700,background:"rgba(224,123,0,0.2)",padding:"4px 10px",borderRadius:4}}>{post.category}</span>
-            <span style={{fontSize:12,color:"rgba(255,255,255,0.6)"}}>{post.date}</span>
+    <>
+      <Header active="blog" />
+      <section className="phero">
+        <img src={post.hero} alt="" />
+        <div className="wrap">
+          <div className="meta"><span className="pill">{post.category}</span><span>{post.date}</span></div>
+          <h1>{post.title}</h1>
+        </div>
+      </section>
+      <Crumbs items={[["Home", "/"], ["Blog", "/blog"], [post.title]]} />
+      <main className="band" style={{ paddingTop: 8 }}>
+        <article className="wrap narrow article">
+          <Byline />
+          {post.content.map(function (para, i) {
+            return para.indexOf("## ") === 0 ? <h2 key={i}>{para.slice(3)}</h2> : <p key={i}>{para}</p>;
+          })}
+          <CallBox />
+        </article>
+      </main>
+      <section className="band soft">
+        <div className="wrap">
+          <h2 className="sec-h" style={{ marginBottom: 24 }}>Keep reading</h2>
+          <div className="grid">
+            {related.map(function (p) { return <PostCard key={p.slug} post={p} />; })}
           </div>
-          <h1 style={{fontFamily:"serif",fontSize:"clamp(24px,3.5vw,40px)",color:white,lineHeight:1.3,maxWidth:700}}>{post.title}</h1>
+          <p style={{ marginTop: 28, display: "flex", gap: 12, flexWrap: "wrap" }}>
+            <Link className="btn btn-navy" to="/blog">All articles</Link>
+            <a className="btn btn-navy" href="/">Back to home</a>
+          </p>
         </div>
-      </div>
-
-      <div className="post-body" style={{maxWidth:720,margin:"0 auto",padding:"60px 40px"}}>
-        <div style={{display:"flex",alignItems:"center",gap:10,marginBottom:40,paddingBottom:20,borderBottom:"1px solid "+border}}>
-          <div style={{width:36,height:36,borderRadius:"50%",background:navy,display:"flex",alignItems:"center",justifyContent:"center",color:white,fontFamily:"serif",fontSize:14,fontWeight:700}}>CS</div>
-          <div>
-            <div style={{fontSize:13,fontWeight:700,color:navy}}>Cody Starostka</div>
-            <div style={{fontSize:11,color:muted}}>eXp Realty · Licensed in IL, MI, FL</div>
-          </div>
-        </div>
-
-        {post.content.map(function(paragraph, i) {
-          return (
-            <FadeIn key={i} delay={i * 0.03}>
-              <p style={{fontWeight:300,fontSize:16,lineHeight:2,color:"#2d2820",marginBottom:24}}>{paragraph}</p>
-            </FadeIn>
-          );
-        })}
-
-        <div style={{background:navy,borderRadius:12,padding:36,marginTop:48,textAlign:"center"}}>
-          <h3 style={{fontFamily:"serif",fontSize:22,color:white,marginBottom:10}}>Ready to Talk?</h3>
-          <p style={{fontWeight:300,fontSize:14,color:"rgba(255,255,255,0.7)",lineHeight:1.8,marginBottom:20}}>Whether you are buying, selling, investing, or just have questions about any of my markets — reach out. No pressure, no obligation.</p>
-          <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap"}}>
-            <a href="tel:+16162519092" style={{textDecoration:"none"}}><button style={{background:gold,color:white,border:"none",padding:"12px 24px",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>West Michigan (616) 251-9092</button></a>
-            <a href="tel:+17083109619" style={{textDecoration:"none"}}><button style={{background:gold,color:white,border:"none",padding:"12px 24px",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Chicagoland (708) 310-9619</button></a>
-            <a href="/" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"12px 24px",fontSize:13,fontWeight:700,letterSpacing:"0.06em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Visit My Website</button></a>
-          </div>
-        </div>
-      </div>
-
-      <footer style={{background:navy,padding:"30px 40px",textAlign:"center"}}>
-        <div style={{fontFamily:"serif",fontSize:17,color:white,marginBottom:5}}>Cody Starostka</div>
-        <div style={{fontSize:12,color:"rgba(255,255,255,0.55)",marginBottom:6}}>eXp Realty · Licensed in Illinois · Michigan · Florida</div>
-        <div style={{fontSize:12,marginBottom:8}}>
-          <a href="tel:+16162519092" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(616) 251-9092</a>
-          <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
-          <a href="tel:+17083109619" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(708) 310-9619</a>
-          <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
-          <a href="mailto:cody.starostka@exprealty.com" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>cody.starostka@exprealty.com</a>
-          <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
-          <a href="https://www.google.com/maps?cid=15263498559114892402" target="_blank" rel="noopener" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>Google reviews</a>
-        </div>
-        <div style={{fontSize:10,color:"rgba(255,255,255,0.35)",lineHeight:1.8}}>
-          IL License #475199260 · The Axon Group, eXp Realty · MI License #6501470306 · eXp Realty · FL License #SL3637841 · eXp Realty
-        </div>
-      </footer>
-    </div>
+      </section>
+      <Footer />
+      <MobileBar />
+    </>
   );
 }
 
