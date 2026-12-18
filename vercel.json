@@ -1,9 +1,32 @@
 {
   "redirects": [
-    { "source": "/west-michigan", "destination": "/", "permanent": true },
-    { "source": "/west-michigan/", "destination": "/", "permanent": true }
+    {
+      "source": "/west-michigan",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/west-michigan/",
+      "destination": "/",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/(.+)", "destination": "/app.html" }
+    {
+      "source": "/blog",
+      "destination": "/blog/index.html"
+    },
+    {
+      "source": "/blog/:slug",
+      "destination": "/blog/:slug/index.html"
+    },
+    {
+      "source": "/axon-group",
+      "destination": "/axon-group/index.html"
+    },
+    {
+      "source": "/(.+)",
+      "destination": "/app.html"
+    }
   ]
 }

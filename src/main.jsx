@@ -4,7 +4,7 @@ import { BrowserRouter, Routes, Route, useParams, useLocation } from "react-rout
 import App from "./App.jsx";
 import { BlogList, BlogPost, BLOG_POSTS } from "./Blog.jsx";
 import AxonGroup from "./AxonGroup.jsx";
-import WestMichigan from "./WestMichigan.jsx";
+import { SITE, PAGES } from "./seo.js";
 
 // The live homepage is the plain HTML page (public/index.html), not the old React App.
 // If the visitor reaches "/" inside the React pages (Back button or a link), load the real homepage.
@@ -18,13 +18,6 @@ function BlogPostWrapper() {
   return <BlogPost slug={params.slug} />;
 }
 
-// Per-page title, description and canonical URL for Google
-var SITE = "https://www.codystarostka.com";
-var PAGES = {
-  "/blog": ["Real Estate Blog | West Michigan & Chicagoland | Cody Starostka", "Local guides for buying and selling homes in Holland, Saugatuck, Grand Haven, Zeeland and Chicagoland from realtor Cody Starostka, eXp Realty."],
-  "/axon-group": ["The Axon Group, eXp Realty | Cody Starostka", "Cody Starostka is part of The Axon Group, eXp Realty's #1 team in Illinois, serving Chicagoland home buyers and sellers."],
-  "/west-michigan": ["West Michigan Realtor | Holland, Zeeland, Grand Haven | Cody Starostka", "Buying or selling in Holland, Zeeland, Saugatuck, Grand Haven or Grand Rapids? Cody Starostka, eXp Realty, offers premium service without the premium price."]
-};
 function setMeta(attr, key, value) {
   var el = document.head.querySelector("meta[" + attr + "='" + key + "']");
   if (!el) { el = document.createElement("meta"); el.setAttribute(attr, key); document.head.appendChild(el); }
@@ -51,7 +44,9 @@ function Seo() {
   return null;
 }
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+// Pages are pre-built as HTML at deploy time (prerender.mjs); hydrate them when that HTML is present.
+var rootEl = document.getElementById("root");
+var tree = (
   <React.StrictMode>
     <BrowserRouter>
       <Seo />
@@ -60,8 +55,9 @@ ReactDOM.createRoot(document.getElementById("root")).render(
         <Route path="/blog" element={<BlogList />} />
         <Route path="/blog/:slug" element={<BlogPostWrapper />} />
         <Route path="/axon-group" element={<AxonGroup />} />
-        <Route path="/west-michigan" element={<WestMichigan />} />
       </Routes>
     </BrowserRouter>
   </React.StrictMode>
 );
+if (rootEl.hasChildNodes()) ReactDOM.hydrateRoot(rootEl, tree);
+else ReactDOM.createRoot(rootEl).render(tree);
