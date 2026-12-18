@@ -8,7 +8,7 @@ const IL_PHONE = { display: "(708) 310-9619", raw: "+17083109619" };
 const EMAIL = "codystarostka@gmail.com";
 const INSTAGRAM = "https://www.instagram.com/codystarhomes";
 const FACEBOOK = "https://www.facebook.com/profile.php?id=61590030689247";
-const GOOGLE_REVIEWS = "https://share.google/nNwyRksNX4hQyj49c";
+const GOOGLE_REVIEWS = "https://www.google.com/maps?cid=15263498559114892402";
 const GOOGLE_WRITE_REVIEW = "https://g.page/r/CXLUuu0R19LTEBM/review";
 const HOMES_PROFILE = "https://www.homes.com/real-estate-agents/cody-starostka/3d1h49e/";
 
