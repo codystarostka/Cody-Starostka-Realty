@@ -169,7 +169,16 @@ h2{font-size:clamp(30px,4vw,44px);color:var(--navy)}
 .nav .btn{white-space:nowrap}
 .nav nav a{white-space:nowrap}
 @media(max-width:1180px){.brand small{display:none}}
-@media(max-width:980px){.nav nav a:not(.btn){display:none}}
+.menu-btn{display:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);cursor:pointer;padding:0;align-items:center;justify-content:center}
+.menu-btn svg{width:22px;height:22px}
+.menu-btn:focus-visible{outline:3px solid var(--gold-l);outline-offset:2px}
+.mmenu{border-top:1px solid var(--line);background:#fff;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+.mmenu[hidden]{display:none}
+.mmenu a{display:block;padding:15px max(5vw,18px);font-weight:700;font-size:17px;color:var(--navy);text-decoration:none;border-bottom:1px solid var(--line)}
+.mmenu a:last-child{border-bottom:0}
+@media(max-width:980px){.nav nav a:not(.btn){display:none}.menu-btn{display:inline-flex}}
+@media(min-width:981px){.mmenu{display:none!important}}
+@media(max-width:480px){.nav nav{gap:10px}.nav .btn{padding:0 12px}}
 @media(max-width:480px){.brand small{display:none}}
 /* hero */
 .hero{position:relative;color:#fff;min-height:min(88vh,820px);display:flex;align-items:flex-end;background:#2a3a2a}
@@ -370,7 +379,17 @@ footer p{margin:4px 0}
       <a href="/axon-group">My Team</a>
       <a href="/blog">Blog</a>
       <a class="btn btn-gold" href="#contact">Call / Text</a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     </nav>
+  </div>
+  <div class="mmenu" id="mmenu" hidden>
+    <a href="#reviews">Reviews</a>
+    <a href="#listings">Listings</a>
+    <a href="#work">Marketing</a>
+    <a href="#markets">Markets</a>
+    <a href="#about">About</a>
+    <a href="/axon-group">My Team: The Axon Group</a>
+    <a href="/blog">Blog</a>
   </div>
 </header>
 
@@ -447,7 +466,7 @@ footer p{margin:4px 0}
       <p class="lead" style="max-width:none">I grew up around real estate, with family in the business, but some of my most important lessons came from somewhere else. Every summer I did concrete work with my father's construction company. Long days of hard, physical work taught me how much effort goes into every dollar, and that's exactly why I don't believe sellers should hand over a big chunk of their equity just to sell their home.</p>
       <p class="lead" style="max-width:none">Most listing agents charge a typical 2.5–3% of your sale price. My pricing is built to cost you less, so you keep more of what you've worked for, while still getting my full listing service: professional photography, drone aerials, targeted marketing, regular updates on showings and feedback, and negotiation all the way through closing. I've sold over 115 homes across West Michigan and Chicagoland, so I've seen most of what can go wrong in a deal, and I know how to keep yours moving. Ultimately, my goal is to save both buyers and sellers as much money as possible.</p>
       <p class="lead" style="max-width:none">I live in Holland and work with buyers and sellers across West Michigan and Chicagoland. In Chicagoland, I'm part of The Axon Group, eXp Realty's #1 team in Illinois. Call or text me anytime. I reply to every message within 24 hours.</p>
-      <p style="margin-top:22px"><a class="btn btn-gold" href="#contact">Get a free home value estimate</a></p>
+      <p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn btn-gold" href="#contact">Get a free home value estimate</a><a class="btn btn-out" href="/axon-group">Meet The Axon Group</a></p>
     </div>
   </div>
 </section>
@@ -675,6 +694,14 @@ function placeholder(img){
   box.textContent = img.dataset.ph || img.alt;
   img.replaceWith(box);
 }
+
+/* mobile menu */
+const menuBtn = document.getElementById("menuBtn"), mmenu = document.getElementById("mmenu");
+function setMenu(open){ mmenu.hidden = !open; menuBtn.setAttribute("aria-expanded", open); menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu"); }
+menuBtn.addEventListener("click", () => setMenu(mmenu.hidden));
+mmenu.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !mmenu.hidden) { setMenu(false); menuBtn.focus(); } });
+document.addEventListener("click", e => { if (!mmenu.hidden && !e.target.closest(".nav")) setMenu(false); });
 
 const moreBtn = document.getElementById("moreBtn"), moreGal = document.getElementById("galleryMore");
 moreBtn.addEventListener("click", () => { const open = moreGal.hidden; moreGal.hidden = !open; moreBtn.textContent = open ? "Show fewer photos" : "See more photos"; moreBtn.setAttribute("aria-expanded", open); if (!open) document.getElementById("gallery").scrollIntoView({ behavior: "smooth", block: "start" }); });

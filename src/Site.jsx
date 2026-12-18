@@ -1,17 +1,28 @@
 // Shared header, footer and phone bar so /blog and /axon-group look like the homepage.
-import { useState, Fragment } from "react";
+import { useState, useEffect, useRef, Fragment } from "react";
 import { Link } from "react-router-dom";
 import "./site.css";
 
 export const GOOGLE = "https://www.google.com/maps?cid=15263498559114892402";
 
 export function Header({ active }) {
+  var s = useState(false);
+  var open = s[0], setOpen = s[1];
+  var ref = useRef(null);
+  useEffect(function () {
+    if (!open) return;
+    function onKey(e) { if (e.key === "Escape") setOpen(false); }
+    function onClick(e) { if (ref.current && !ref.current.contains(e.target)) setOpen(false); }
+    document.addEventListener("keydown", onKey);
+    document.addEventListener("click", onClick);
+    return function () { document.removeEventListener("keydown", onKey); document.removeEventListener("click", onClick); };
+  }, [open]);
+  function close() { setOpen(false); }
   return (
-    <header className="nav">
+    <header className="nav" ref={ref}>
       <div className="wrap">
         <a className="brand" href="/"><b>Cody Starostka</b><small>REALTOR® · EXP REALTY · THE AXON GROUP</small></a>
         <nav aria-label="Main">
-          <a className="home-m" href="/">← Home</a>
           <a href="/">Home</a>
           <a href="/#reviews">Reviews</a>
           <a href="/#listings">Listings</a>
@@ -20,8 +31,22 @@ export function Header({ active }) {
           <a href="/axon-group" className={active === "team" ? "on" : undefined}>My Team</a>
           <a href="/blog" className={active === "blog" ? "on" : undefined}>Blog</a>
           <a className="btn btn-gold" href="/#contact">Call / Text</a>
+          <button type="button" className="menu-btn" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} aria-controls="mmenu" onClick={function () { setOpen(!open); }}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+          </button>
         </nav>
       </div>
+      {open && (
+        <div className="mmenu" id="mmenu" onClick={close}>
+          <a href="/">Home</a>
+          <a href="/#reviews">Reviews</a>
+          <a href="/#listings">Listings</a>
+          <a href="/#work">Marketing</a>
+          <a href="/#about">About</a>
+          <a href="/axon-group" className={active === "team" ? "on" : undefined}>My Team: The Axon Group</a>
+          <a href="/blog" className={active === "blog" ? "on" : undefined}>Blog</a>
+        </div>
+      )}
     </header>
   );
 }
