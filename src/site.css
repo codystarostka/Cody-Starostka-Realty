@@ -26,6 +26,7 @@ h1,h2,h3,.serif{font-family:"Playfair Display",Georgia,serif;font-weight:700;lin
 .nav nav a{text-decoration:none;color:var(--navy);white-space:nowrap}
 .nav nav a.on{color:var(--gold)}
 .nav .btn{min-height:40px;padding:0 16px}
+.nav nav a.btn-gold{color:#fff}
 @media(max-width:1180px){.brand small{display:none}}
 .menu-btn{display:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--navy);cursor:pointer;padding:0;align-items:center;justify-content:center}
 .menu-btn svg{width:22px;height:22px}
