@@ -18,7 +18,14 @@ const MONTHS = { January: "01", February: "02", March: "03", April: "04", May: "
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const abs = (u) => (u.startsWith("http") ? u : SITE + u);
-const isoDate = (d) => { const [m, y] = d.split(" "); return MONTHS[m] ? `${y}-${MONTHS[m]}-01` : today; };
+// "December 20, 2026" -> 2026-12-20; "December 2026" -> 2026-12-01
+const isoDate = (d) => {
+  if (!d) return today;
+  const m = String(d).match(/^([A-Za-z]+)\s+(?:(\d{1,2}),\s*)?(\d{4})$/);
+  if (!m || !MONTHS[m[1]]) return today;
+  return `${m[3]}-${MONTHS[m[1]]}-${String(m[2] || 1).padStart(2, "0")}`;
+};
+const stripLinks = (t) => String(t).replace(/\[([^\]]+)\]\([^)]+\)/g, "$1");
 
 const agent = {
   "@type": "RealEstateAgent",
@@ -46,17 +53,23 @@ pages.push({
 });
 for (const p of BLOG_POSTS) {
   const url = "/blog/" + p.slug;
+  const published = isoDate(p.date), modified = p.updated ? isoDate(p.updated) : published;
+  const faq = p.faq && p.faq.length ? [{
+    "@type": "FAQPage",
+    mainEntity: p.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: stripLinks(a) } })),
+  }] : [];
   pages.push({
-    url, title: p.title + " | Cody Starostka", description: p.excerpt, image: abs(p.hero), type: "article",
+    url, lastmod: modified, title: p.title + " | Cody Starostka", description: p.excerpt, image: abs(p.hero), type: "article",
     schema: [
       agent,
       {
         "@type": "BlogPosting", headline: p.title, description: p.excerpt, image: abs(p.hero),
-        datePublished: isoDate(p.date), dateModified: today, mainEntityOfPage: SITE + url,
+        datePublished: published, dateModified: modified, mainEntityOfPage: SITE + url,
         author: { "@type": "Person", name: "Cody Starostka", url: SITE, worksFor: { "@id": AGENT_ID } },
         publisher: { "@id": AGENT_ID },
       },
       crumbs([["Home", "/"], ["Blog", "/blog"], [p.title, url]]),
+      ...faq,
     ],
   });
 }
@@ -90,10 +103,22 @@ for (const pg of pages) {
   console.log("prerendered", pg.url);
 }
 
-const urls = [["/", "1.0"], ...pages.map((p) => [p.url, p.url === "/blog" ? "0.7" : p.url === "/axon-group" ? "0.5" : "0.6"])];
+// Homepage: link the newest posts so Google (and visitors) find new articles from the strongest page.
+const newest = BLOG_POSTS.slice(0, 4);
+const homeFile = path.join(dist, "index.html");
+const home = fs.readFileSync(homeFile, "utf8");
+if (home.includes("<!--LATEST_POSTS-->")) {
+  fs.writeFileSync(homeFile, home.replace("<!--LATEST_POSTS-->",
+    newest.map((p) => `<li><a href="/blog/${p.slug}">${esc(p.title)}</a></li>`).join("")));
+  console.log("homepage: linked", newest.length, "newest posts");
+}
+
+const blogLastmod = BLOG_POSTS.map((p) => isoDate(p.updated || p.date)).sort().pop();
+const urls = [["/", "1.0", today], ...pages.map((p) => [p.url, p.url === "/blog" ? "0.7" : p.url === "/axon-group" ? "0.5" : "0.6",
+  p.url === "/blog" ? blogLastmod : p.lastmod || today])];
 const sitemap =
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-  urls.map(([u, pr]) => `  <url><loc>${SITE}${u === "/" ? "/" : u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`).join("\n") +
+  urls.map(([u, pr, lm]) => `  <url><loc>${SITE}${u === "/" ? "/" : u}</loc><lastmod>${lm}</lastmod><priority>${pr}</priority></url>`).join("\n") +
   `\n</urlset>\n`;
 fs.writeFileSync(path.join(dist, "sitemap.xml"), sitemap);
 console.log("sitemap.xml written,", urls.length, "pages, dated", today);

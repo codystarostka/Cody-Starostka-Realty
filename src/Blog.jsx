@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Header, Footer, MobileBar, Crumbs, CallBox, GOOGLE } from "./Site.jsx";
 import WEST_MICHIGAN_POSTS from "./posts-west-michigan.js";
+import NEW_POSTS from "./posts-new.js";
 
 const OLDER_POSTS = [
   {
@@ -106,8 +107,38 @@ const OLDER_POSTS = [
   }
 ];
 
-const BLOG_POSTS = WEST_MICHIGAN_POSTS.concat(OLDER_POSTS);
-const CATEGORIES = ["All", "Sellers", "Buyers", "Local Guides", "Relocation", "Chicagoland", "SW Florida"];
+const BLOG_POSTS = NEW_POSTS.concat(WEST_MICHIGAN_POSTS, OLDER_POSTS);
+const CATEGORIES = ["All", "Market Updates", "Sellers", "Buyers", "Local Guides", "Relocation", "Chicagoland", "SW Florida"];
+
+// Turns "[text](/path)" inside a paragraph into links.
+function Inline({ text }) {
+  var parts = [], re = /\[([^\]]+)\]\(([^)\s]+)\)/g, last = 0, m, k = 0;
+  while ((m = re.exec(text))) {
+    if (m.index > last) parts.push(text.slice(last, m.index));
+    var href = m[2];
+    parts.push(href.indexOf("/blog") === 0 ? <Link key={k++} to={href}>{m[1]}</Link>
+      : href.indexOf("http") === 0 ? <a key={k++} href={href} target="_blank" rel="noopener">{m[1]}</a>
+      : <a key={k++} href={href}>{m[1]}</a>);
+    last = re.lastIndex;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
+// Lines starting "## " are headings, "- " are bullets (grouped into one list), everything else a paragraph.
+function Body({ lines }) {
+  var out = [], list = null;
+  lines.forEach(function (line, i) {
+    if (line.indexOf("- ") === 0) {
+      if (!list) { list = []; out.push(<ul key={"u" + i}>{list}</ul>); }
+      list.push(<li key={i}><Inline text={line.slice(2)} /></li>);
+      return;
+    }
+    list = null;
+    out.push(line.indexOf("## ") === 0 ? <h2 key={i}>{line.slice(3)}</h2> : <p key={i}><Inline text={line} /></p>);
+  });
+  return <>{out}</>;
+}
 
 function Byline() {
   return (
@@ -155,7 +186,7 @@ function BlogList() {
       <main className="band" style={{ paddingTop: 28 }}>
         <div className="wrap">
           <div className="chips" role="group" aria-label="Filter articles">
-            {CATEGORIES.map(function (c) {
+            {CATEGORIES.filter(function (c) { return c === "All" || BLOG_POSTS.some(function (p) { return p.category === c; }); }).map(function (c) {
               return <button key={c} type="button" className={"chip" + (c === cat ? " on" : "")} aria-pressed={c === cat} onClick={function () { setCat(c); }}>{c}</button>;
             })}
           </div>
@@ -200,9 +231,21 @@ function BlogPost({ slug }) {
       <main className="band" style={{ paddingTop: 8 }}>
         <article className="wrap narrow article">
           <Byline />
-          {post.content.map(function (para, i) {
-            return para.indexOf("## ") === 0 ? <h2 key={i}>{para.slice(3)}</h2> : <p key={i}>{para}</p>;
-          })}
+          {post.updated && <p className="updated">Updated {post.updated}</p>}
+          <Body lines={post.content} />
+          {post.faq && post.faq.length > 0 && (
+            <div className="post-faq">
+              <h2>Frequently asked questions</h2>
+              {post.faq.map(function (qa, i) {
+                return <div key={i}><h3>{qa[0]}</h3><p><Inline text={qa[1]} /></p></div>;
+              })}
+            </div>
+          )}
+          {post.sources && post.sources.length > 0 && (
+            <p className="sources"><b>Sources:</b> {post.sources.map(function (s, i) {
+              return <span key={i}>{i > 0 ? " · " : ""}<a href={s[1]} target="_blank" rel="noopener nofollow">{s[0]}</a></span>;
+            })}</p>
+          )}
           <CallBox />
         </article>
       </main>
