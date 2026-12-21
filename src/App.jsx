@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 const FORM_URL = "https://formspree.io/f/mlgzdlqq";
 const MI_PHONE = { display: "(616) 251-9092", raw: "+16162519092" };
 const IL_PHONE = { display: "(708) 310-9619", raw: "+17083109619" };
-const EMAIL = "codystarostka@gmail.com";
+const EMAIL = "cody.starostka@exprealty.com";
 const INSTAGRAM = "https://www.instagram.com/codystarhomes";
 const FACEBOOK = "https://www.facebook.com/profile.php?id=61590030689247";
 const GOOGLE_REVIEWS = "https://www.google.com/maps?cid=15263498559114892402";

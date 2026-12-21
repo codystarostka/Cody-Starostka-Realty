@@ -54,4 +54,4 @@ Or simply come back to Claude and say "update my website" — paste in your curr
 
 ---
 
-**Contact:** (708) 310-9619 | codystarostka@gmail.com
+**Contact:** (708) 310-9619 | cody.starostka@exprealty.com

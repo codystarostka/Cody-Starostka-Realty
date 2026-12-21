@@ -458,7 +458,7 @@ export default function WestMichigan() {
               <div style={{display:"flex",gap:12,justifyContent:"center",flexWrap:"wrap",marginBottom:20}}>
                 <a href="tel:+16162519092" style={{textDecoration:"none"}}><button className="gbtn-mi" style={{fontSize:14,padding:"14px 32px"}}>Call Cody Now</button></a>
                 <a href="sms:+16162519092" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"14px 32px",fontSize:14,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Text Cody</button></a>
-                <a href="mailto:codystarostka@gmail.com" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"14px 32px",fontSize:14,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Email</button></a>
+                <a href="mailto:cody.starostka@exprealty.com" style={{textDecoration:"none"}}><button style={{background:"transparent",border:"2px solid rgba(255,255,255,0.4)",color:white,padding:"14px 32px",fontSize:14,fontWeight:700,letterSpacing:"0.08em",textTransform:"uppercase",cursor:"pointer",borderRadius:6}}>Email</button></a>
               </div>
               <p style={{fontSize:12,color:"rgba(255,255,255,0.4)"}}>Or fill out any form on this page and I will reach out within a few hours.</p>
             </div>
@@ -479,7 +479,7 @@ export default function WestMichigan() {
           <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>·</span>
           <a href="tel:+17083109619" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>(708) 310-9619</a>
           <span style={{margin:"0 8px",color:"rgba(255,255,255,0.25)"}}>.</span>
-          <a href="mailto:codystarostka@gmail.com" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>codystarostka@gmail.com</a>
+          <a href="mailto:cody.starostka@exprealty.com" style={{color:"rgba(255,255,255,0.55)",textDecoration:"none"}}>cody.starostka@exprealty.com</a>
         </div>
         <div style={{fontSize:10,color:"rgba(255,255,255,0.35)"}}>MI License #6501470306 · eXp Realty</div>
       </footer>
