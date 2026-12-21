@@ -223,8 +223,11 @@ h2{font-size:clamp(30px,4vw,44px);color:var(--navy)}
 .rv-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:30px 2px 18px;scrollbar-width:none}
 .rv-track::-webkit-scrollbar{display:none}
 .rv{flex:0 0 min(380px,86%);scroll-snap-align:start;background:var(--soft);border-radius:12px;padding:28px;display:flex;flex-direction:column}
-.rv:first-child{flex-basis:min(520px,90%);background:var(--navy);color:#fff}
-.rv:first-child .rv-name{color:#fff}.rv:first-child .rv-src{color:rgba(255,255,255,.7)}
+.rv:first-child{flex-basis:min(520px,90%)}
+.rv:nth-child(odd){background:var(--navy);color:#fff}
+.rv:nth-child(even){background:#fff;border:1px solid var(--line);box-shadow:0 8px 24px rgba(30,58,95,.06)}
+.rv:nth-child(even) .stars{color:var(--gold)}
+.rv:nth-child(odd) .rv-name{color:#fff}.rv:nth-child(odd) .rv-src{color:rgba(255,255,255,.7)}
 .rv q{display:block;font-family:"Playfair Display",serif;font-size:19px;line-height:1.45;quotes:"\201C" "\201D";margin:12px 0 20px;flex:1}
 .rv:first-child q{font-size:22px}
 .rv-name{font-weight:900;color:var(--navy)}
